@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><title>Sales Insight</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700&family=Inter:wght@400;500;600&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@100..900&family=Inter:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"on-primary":"#ffffff","secondary":"#016a61","secondary-fixed-dim":"#84d5ca","tertiary-fixed":"#ffdbce","error-container":"#ffdad6","on-surface":"#191c20","surface-container-highest":"#e1e2e8","on-secondary":"#ffffff","on-tertiary-container":"#aa7866","tertiary-fixed-dim":"#f3baa4","secondary-fixed":"#a0f1e6","primary":"#000000","surface-tint":"#4f5f7a","on-secondary-container":"#0d6f66","on-primary-fixed-variant":"#384762","outline-variant":"#c5c6ce","on-tertiary-fixed":"#311306","surface-dim":"#d8dae0","outline":"#75777e","background":"#f8f9ff","error":"#ba1a1a","surface-container":"#eceef3","tertiary":"#000000","inverse-on-surface":"#eff0f6","inverse-surface":"#2e3135","on-error-container":"#93000a","on-tertiary":"#ffffff","on-surface-variant":"#44474d","surface-container-low":"#f2f3f9","on-primary-fixed":"#0a1c34","primary-fixed-dim":"#b7c7e7","on-background":"#191c20","on-tertiary-fixed-variant":"#653d2d","secondary-container":"#9defe3","primary-fixed":"#d6e3ff","on-secondary-fixed-variant":"#005049","inverse-primary":"#b7c7e7","surface-container-high":"#e7e8ee","tertiary-container":"#311306","on-error":"#ffffff","surface-variant":"#e1e2e8","surface-bright":"#f8f9ff","on-secondary-fixed":"#00201d","primary-container":"#0a1c34","on-primary-container":"#7584a2","surface":"#f8f9ff","surface-container-lowest":"#ffffff"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"gutter":"1.5rem","margin":"1.5rem","space-xl":"2rem","space-md":"1rem","space-sm":"0.5rem","space-lg":"1.5rem","space-xs":"0.25rem"},"fontFamily":{"label-md":["Inter"],"headline-md":["Be Vietnam Pro"],"headline-lg-mobile":["Be Vietnam Pro"],"body-sm":["Inter"],"headline-sm":["Be Vietnam Pro"],"body-lg":["Inter"],"headline-lg":["Be Vietnam Pro"],"body-md":["Inter"],"label-lg":["Inter"],"title-md":["Be Vietnam Pro"],"label-sm":["Inter"]},"fontSize":{"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"500"}],"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"headline-lg-mobile":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"700"}],"body-sm":["12px",{"lineHeight":"18px","fontWeight":"400"}],"headline-sm":["18px",{"lineHeight":"26px","letterSpacing":"-0.01em","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"label-lg":["14px",{"lineHeight":"20px","fontWeight":"500"}],"title-md":["16px",{"lineHeight":"24px","fontWeight":"600"}],"label-sm":["11px",{"lineHeight":"16px","letterSpacing":"0.04em","fontWeight":"600"}]}}}}</script></head><body class="bg-surface font-body-md text-body-md text-on-surface"><aside class="fixed left-0 top-0 h-full w-[260px] bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col pt-space-lg pb-space-xl -translate-x-full lg:translate-x-0 transition-transform duration-200" id="sidebar"><div class="px-space-lg mb-space-xl flex items-center justify-between"><div><div class="font-headline-sm text-headline-sm text-primary-container tracking-tight">Sales Insight</div><div class="font-body-sm text-body-sm text-on-surface-variant">Dự đoán mua lại 90 ngày</div></div><button class="lg:hidden p-1 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" onclick="document.getElementById('sidebar').classList.add('-translate-x-full')"><span class="material-symbols-outlined">close</span></button></div><nav class="flex-1 px-space-md space-y-space-xs overflow-y-auto" data-active-classes="bg-primary-container text-on-primary font-semibold rounded-lg"><a class="flex items-center px-space-md py-space-sm rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="tổng-quan" href="/"><span class="material-symbols-outlined mr-3 text-[20px]">dashboard</span>Tổng quan</a><a class="flex items-center px-space-md py-space-sm rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="dự-đoán-một-khách-hàng" href="/predict-single"><span class="material-symbols-outlined mr-3 text-[20px]">person_search</span>Dự đoán một khách hàng</a><a aria-current="page" class="flex items-center px-space-md py-space-sm transition-colors bg-primary-container text-on-primary font-semibold rounded-lg" data-path="dự-đoán-theo-lô" href="/predict-batch"><span class="material-symbols-outlined mr-3 text-[20px]">layers</span>Dự đoán theo lô</a><div class="pt-space-md"><button class="w-full flex items-center justify-between px-space-md py-space-xs font-label-sm text-label-sm uppercase text-on-surface-variant hover:text-on-surface transition-colors" onclick="this.nextElementSibling.classList.toggle('hidden');this.querySelector('.chevron').classList.toggle('rotate-180')" type="button"><span>Mô hình & dữ liệu</span><span class="material-symbols-outlined chevron text-[18px] transition-transform">expand_more</span></button><div class="mt-space-xs space-y-space-xs"><a class="flex items-center px-space-md py-space-sm rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="so-sánh-mô-hình" href="/models"><span class="material-symbols-outlined mr-3 text-[20px]">analytics</span>So sánh mô hình</a><a class="flex items-center px-space-md py-space-sm rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="dữ-liệu-và-đặc-trưng" href="/features"><span class="material-symbols-outlined mr-3 text-[20px]">dataset</span>Dữ liệu và đặc trưng</a></div></div></nav></aside><div class="pl-0 lg:pl-[260px]"><header class="fixed top-0 left-0 lg:left-[260px] right-0 h-16 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 px-margin flex items-center justify-between"><div class="flex items-center gap-space-md"><button class="lg:hidden p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" onclick="document.getElementById('sidebar').classList.toggle('-translate-x-full')"><span class="material-symbols-outlined">menu</span></button><div class="flex items-center gap-2 font-body-sm text-body-sm text-on-surface-variant"><span>Sales Insight</span><span>/</span><span class="font-label-lg text-label-lg text-on-surface">Tổng quan</span></div></div><div class="flex items-center gap-space-md"><div class="hidden sm:flex items-center gap-2 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md"><span class="w-2 h-2 rounded-full bg-secondary"></span><span id="header-model-badge">Mô hình: PyTorch MLP (Ngưỡng 0,62)</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-16 bg-surface min-h-screen"><div class="w-full px-margin py-space-lg"><div class="flex flex-col w-full">
+<!-- Top Bar: Context & Interactive State Switcher -->
+<div class="flex flex-col xl:flex-row xl:items-end justify-between gap-space-md mb-space-lg">
+<div>
+<div class="flex items-center gap-2 font-label-sm text-label-sm uppercase text-secondary mb-1">
+<span>03 / Dự đoán theo lô</span>
+<span>•</span>
+<span>Batch Scoring Pipeline</span>
+</div>
+<h1 class="font-headline-md text-headline-md text-on-surface">Tải lên & Xác thực Dữ liệu Khách hàng</h1>
+</div>
+<!-- Prototype State Switcher Pills -->
+<div class="flex flex-wrap items-center gap-1.5 bg-surface-container-low p-1.5 rounded-xl">
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant px-2">Trạng thái:</span>
+<button class="state-pill px-3 py-1.5 rounded-lg font-label-md text-label-md transition-all bg-primary-container text-on-primary shadow-sm" data-state-btn="empty" onclick="setBatchState('empty')" type="button">Chưa có tệp</button>
+<button class="state-pill px-3 py-1.5 rounded-lg font-label-md text-label-md transition-all text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-state-btn="checking" onclick="setBatchState('checking')" type="button">Đang kiểm tra</button>
+<button class="state-pill px-3 py-1.5 rounded-lg font-label-md text-label-md transition-all text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-state-btn="error" onclick="setBatchState('error')" type="button">Có lỗi</button>
+<button class="state-pill px-3 py-1.5 rounded-lg font-label-md text-label-md transition-all text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-state-btn="valid" onclick="setBatchState('valid')" type="button">Hợp lệ</button>
+<button class="state-pill px-3 py-1.5 rounded-lg font-label-md text-label-md transition-all text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-state-btn="scoring" onclick="setBatchState('scoring')" type="button">Đang chấm điểm</button>
+</div>
+</div>
+<!-- Main 12-Column Bento Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter mb-space-lg">
+<!-- Left 7 Columns: Drag & Drop Upload Zone + File Metadata + Progress -->
+<div class="lg:col-span-7 flex flex-col gap-space-md">
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-space-lg flex flex-col justify-between h-full">
+<!-- Dropzone -->
+<div class="bg-surface-container-low rounded-xl p-space-xl flex flex-col items-center justify-center text-center transition-colors hover:bg-surface-container cursor-pointer relative overflow-hidden" id="dropzone">
+<input accept=".csv" class="hidden" id="csv-file-input" onchange="handleFileSelect(event)" type="file"/>
+<div class="w-14 h-14 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center mb-space-md">
+<span class="material-symbols-outlined text-[28px]">cloud_upload</span>
+</div>
+<div class="font-title-md text-title-md text-on-surface mb-1">Kéo và thả tệp CSV vào đây</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-md mb-space-lg">
+            Hỗ trợ tệp <span class="font-label-md text-on-surface">.csv</span> mã hóa UTF-8 hoặc UTF-8 BOM. Tối đa 500.000 dòng mỗi lần chấm điểm.
+          </p>
+<div class="flex flex-wrap items-center justify-center gap-space-sm">
+<button class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg hover:opacity-95 transition-opacity shadow-sm" onclick="document.getElementById('csv-file-input').click()" type="button">
+<span class="material-symbols-outlined text-[18px]">upload_file</span>
+<span>Chọn tệp CSV</span>
+</button>
+<button class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface-container-lowest text-on-surface font-label-lg text-label-lg hover:bg-surface-container-high transition-colors shadow-sm" onclick="downloadSampleCsv()" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Tải tệp CSV mẫu</span>
+</button>
+<button class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface-container-high text-on-surface font-label-lg text-label-lg hover:bg-surface-container-highest transition-colors" onclick="toggleFormatModal(true)" type="button">
+<span class="material-symbols-outlined text-[18px]">table_view</span>
+<span>Xem định dạng CSV</span>
+</button>
+</div>
+</div>
+<!-- File Metadata Strip (Hidden in 'empty' state) -->
+<div class="hidden mt-space-md bg-surface-container-low rounded-xl p-space-md" id="file-metadata-card">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed text-on-primary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">description</span>
+</div>
+<div class="min-w-0">
+<div class="font-label-lg text-label-lg text-on-surface truncate" id="meta-filename">khach_hang_q3_2025.csv</div>
+<div class="flex flex-wrap items-center gap-x-3 gap-y-1 font-body-sm text-body-sm text-on-surface-variant">
+<span id="meta-size">2,48 MB</span>
+<span>•</span>
+<span id="meta-time">14:32:08 · Hôm nay</span>
+<span>•</span>
+<span class="font-label-md text-on-surface" id="meta-rows">12.450 dòng</span>
+</div>
+</div>
+</div>
+<div class="shrink-0 self-start sm:self-center" id="validation-badge">
+<!-- Populated by JS -->
+</div>
+</div>
+<!-- Scoring Progress Bar (Shown in 'scoring' state) -->
+<div class="hidden mt-space-md pt-space-sm" id="scoring-progress-wrap">
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-label-md text-label-md text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary animate-spin">progress_activity</span>
+<span id="batch-scoring-model-text">Đang chấm điểm mô hình PyTorch MLP...</span>
+</span>
+<span class="font-label-md text-label-md text-secondary tabular-nums" id="progress-text">8.940 / 12.450 dòng (71,8%)</span>
+</div>
+<div class="w-full h-2.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full transition-all duration-300" id="progress-bar" style="width: 71.8%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right 5 Columns: File Requirements Card + Primary Action -->
+<div class="lg:col-span-5 flex flex-col justify-between bg-surface-container-low rounded-xl p-space-lg">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-secondary">rule</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Yêu cầu tệp CSV</h2>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-lowest font-label-sm text-label-sm text-on-surface-variant">13 đặc trưng</span>
+</div>
+<div class="space-y-3">
+<div class="flex items-start gap-3 bg-surface-container-lowest rounded-lg p-3 shadow-sm">
+<span class="w-5 h-5 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-label-sm text-label-sm shrink-0 mt-0.5">1</span>
+<div class="font-body-sm text-body-sm text-on-surface">
+              Chỉ nhận CSV <span class="font-label-md text-on-surface">UTF-8</span> hoặc <span class="font-label-md text-on-surface">UTF-8 BOM</span>.
+            </div>
+</div>
+<div class="flex items-start gap-3 bg-surface-container-lowest rounded-lg p-3 shadow-sm">
+<span class="w-5 h-5 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-label-sm text-label-sm shrink-0 mt-0.5">2</span>
+<div class="font-body-sm text-body-sm text-on-surface">
+              Bắt buộc đủ <span class="font-label-md text-on-surface">13 cột</span>:
+              <div class="mt-1.5 flex flex-wrap gap-1">
+<code class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface font-body-sm text-body-sm">recency</code>
+<code class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface font-body-sm text-body-sm">tenure</code>
+<code class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface font-body-sm text-body-sm">frequency</code>
+<code class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface font-body-sm text-body-sm">monetary</code>
+<code class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface font-body-sm text-body-sm">aov</code>
+<code class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface font-body-sm text-body-sm">monetary_max</code>
+<code class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface font-body-sm text-body-sm">monetary_std</code>
+<code class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface font-body-sm text-body-sm">discount_ratio</code>
+<code class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface font-body-sm text-body-sm">pct_online</code>
+<code class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface font-body-sm text-body-sm">n_distinct_categories</code>
+<code class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface font-body-sm text-body-sm">has_return</code>
+<code class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface font-body-sm text-body-sm">member_level_encoded</code>
+<code class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface font-body-sm text-body-sm">avg_units_per_invoice</code>
+</div>
+</div>
+</div>
+<div class="flex items-start gap-3 bg-surface-container-lowest rounded-lg p-3 shadow-sm">
+<span class="w-5 h-5 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-label-sm text-label-sm shrink-0 mt-0.5">3</span>
+<div class="font-body-sm text-body-sm text-on-surface">
+              Cho phép thêm <code class="px-1.5 py-0.5 rounded bg-surface-container font-label-md">customer_id</code> (tùy chọn, không phải đặc trưng). Không yêu cầu <code class="px-1.5 py-0.5 rounded bg-surface-container font-label-md">target</code>.
+            </div>
+</div>
+<div class="flex items-start gap-3 bg-surface-container-lowest rounded-lg p-3 shadow-sm">
+<span class="w-5 h-5 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-label-sm text-label-sm shrink-0 mt-0.5">4</span>
+<div class="font-body-sm text-body-sm text-on-surface">
+<code class="px-1.5 py-0.5 rounded bg-surface-container font-label-md">discount_ratio</code> và <code class="px-1.5 py-0.5 rounded bg-surface-container font-label-md">pct_online</code> trong CSV nhận số từ <span class="font-label-md text-secondary">0 đến 1</span>.
+            </div>
+</div>
+</div>
+</div>
+<!-- Primary Action Button -->
+<div class="mt-space-lg pt-space-md">
+<button class="w-full py-3 px-5 rounded-lg font-label-lg text-label-lg flex items-center justify-center gap-2 transition-all bg-surface-container-highest text-on-surface-variant cursor-not-allowed" disabled="" id="btn-run-scoring" onclick="startScoringSimulation()" type="button">
+<span class="material-symbols-outlined text-[20px]">bolt</span>
+<span>Chấm điểm theo lô</span>
+</button>
+<p class="mt-2 text-center font-body-sm text-body-sm text-on-surface-variant" id="action-helper-text">
+          Vui lòng tải lên tệp CSV hợp lệ để kích hoạt chấm điểm.
+        </p>
+<a href="/batch-results" class="mt-3 inline-flex items-center justify-center gap-2 text-secondary font-label-md text-label-md hover:underline"><span class="material-symbols-outlined text-[18px]">visibility</span>Xem bảng kết quả minh họa</a>
+</div>
+</div>
+</div>
+<!-- Empty State Placeholder -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-space-xl flex flex-col items-center justify-center text-center" id="empty-state-panel">
+<div class="w-16 h-16 rounded-2xl bg-surface-container-low text-on-surface-variant flex items-center justify-center mb-space-md">
+<span class="material-symbols-outlined text-[32px]">dataset</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">Chưa có dữ liệu xem trước</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-lg">
+      Tải lên tệp CSV của bạn hoặc chọn các trạng thái ở góc trên bên phải để xem trước bảng dữ liệu mẫu và danh sách kiểm tra lỗi.
+    </p>
+</div>
+<!-- Error Table Section (Shown in 'error' state) -->
+<div class="hidden flex flex-col gap-space-md" id="error-table-section">
+<div class="bg-error-container text-on-error-container rounded-xl p-space-md flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[24px]">error</span>
+<div>
+<div class="font-title-md text-title-md">Phát hiện 4 lỗi dữ liệu cần khắc phục</div>
+<div class="font-body-sm text-body-sm">Vui lòng sửa các dòng bên dưới trong tệp CSV và tải lên lại để tiếp tục chấm điểm.</div>
+</div>
+</div>
+<span class="px-3 py-1 rounded-full bg-on-error text-error font-label-md text-label-md self-start sm:self-center">4 lỗi / 12.450 dòng</span>
+</div>
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<div class="px-space-lg py-space-md bg-surface-container-low flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Chi tiết lỗi xác thực</h3>
+<span class="font-label-md text-label-md text-on-surface-variant">Hiển thị 4 / 4 lỗi</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm uppercase">
+<th class="py-3 px-4 whitespace-nowrap">Số dòng</th>
+<th class="py-3 px-4 whitespace-nowrap">Tên cột</th>
+<th class="py-3 px-4 whitespace-nowrap">Giá trị lỗi</th>
+<th class="py-3 px-4 whitespace-nowrap">Nguyên nhân</th>
+<th class="py-3 px-4 whitespace-nowrap">Cách sửa</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md text-on-surface">
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-3 px-4 font-label-md tabular-nums">142</td>
+<td class="py-3 px-4"><code class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-body-sm">discount_ratio</code></td>
+<td class="py-3 px-4 font-label-md text-error tabular-nums">1,45</td>
+<td class="py-3 px-4">Giá trị vượt quá khoảng cho phép [0, 1].</td>
+<td class="py-3 px-4 text-secondary font-label-md">Chuẩn hóa về thập phân từ 0 đến 1 (vd: 0.15).</td>
+</tr>
+<tr class="bg-surface-container-low/50 hover:bg-surface-container-low transition-colors">
+<td class="py-3 px-4 font-label-md tabular-nums">879</td>
+<td class="py-3 px-4"><code class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-body-sm">pct_online</code></td>
+<td class="py-3 px-4 font-label-md text-error tabular-nums">85%</td>
+<td class="py-3 px-4">Chứa ký tự phần trăm (%) thay vì số thực.</td>
+<td class="py-3 px-4 text-secondary font-label-md">Đổi thành số thập phân 0.85.</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-3 px-4 font-label-md tabular-nums">2.310</td>
+<td class="py-3 px-4"><code class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-body-sm">monetary</code></td>
+<td class="py-3 px-4 font-label-md text-error">NULL</td>
+<td class="py-3 px-4">Thiếu giá trị bắt buộc (ô trống).</td>
+<td class="py-3 px-4 text-secondary font-label-md">Điền tổng chi tiêu hợp lệ (≥ 0).</td>
+</tr>
+<tr class="bg-surface-container-low/50 hover:bg-surface-container-low transition-colors">
+<td class="py-3 px-4 font-label-md tabular-nums">5.104</td>
+<td class="py-3 px-4"><code class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-body-sm">has_return</code></td>
+<td class="py-3 px-4 font-label-md text-error">"Có"</td>
+<td class="py-3 px-4">Sai kiểu dữ liệu (nhận chuỗi thay vì 0 hoặc 1).</td>
+<td class="py-3 px-4 text-secondary font-label-md">Thay thế bằng 1 (có trả hàng) hoặc 0 (không).</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Preview Table Section (Shown in 'checking', 'valid', 'scoring' states) -->
+<div class="hidden bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden" id="preview-table-section">
+<div class="px-space-lg py-space-md bg-surface-container-low flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-secondary">table_chart</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Dữ liệu mẫu</h3>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-lowest font-label-sm text-label-sm text-on-surface-variant">10 dòng đầu tiên</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Cuộn ngang để xem đầy đủ 13 cột đặc trưng</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm uppercase">
+<th class="py-3 px-4 whitespace-nowrap sticky left-0 z-20 bg-surface-container-low">customer_id</th>
+<th class="py-3 px-4 whitespace-nowrap sticky left-[116px] z-20 bg-surface-container-low shadow-[2px_0_6px_-2px_rgba(0,0,0,0.06)]">recency</th>
+<th class="py-3 px-4 whitespace-nowrap">tenure</th>
+<th class="py-3 px-4 whitespace-nowrap">frequency</th>
+<th class="py-3 px-4 whitespace-nowrap">monetary</th>
+<th class="py-3 px-4 whitespace-nowrap">aov</th>
+<th class="py-3 px-4 whitespace-nowrap">monetary_max</th>
+<th class="py-3 px-4 whitespace-nowrap">monetary_std</th>
+<th class="py-3 px-4 whitespace-nowrap">discount_ratio</th>
+<th class="py-3 px-4 whitespace-nowrap">pct_online</th>
+<th class="py-3 px-4 whitespace-nowrap">n_distinct_categories</th>
+<th class="py-3 px-4 whitespace-nowrap">has_return</th>
+<th class="py-3 px-4 whitespace-nowrap">member_level_encoded</th>
+<th class="py-3 px-4 whitespace-nowrap">avg_units_per_invoice</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm text-on-surface tabular-nums" id="preview-table-body">
+<!-- Populated by JS -->
+</tbody>
+</table>
+</div>
+</div>
+<!-- Modal: Xem định dạng CSV -->
+<div class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-primary/40 backdrop-blur-sm" id="format-modal">
+<div class="bg-surface-container-lowest rounded-xl shadow-xl max-w-3xl w-full max-h-[85vh] flex flex-col overflow-hidden">
+<div class="px-space-lg py-space-md bg-surface-container-low flex items-center justify-between">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Định dạng chuẩn tệp CSV</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">13 cột đặc trưng bắt buộc + 1 cột định danh tùy chọn</p>
+</div>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" onclick="toggleFormatModal(false)" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="p-space-lg overflow-y-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm uppercase">
+<th class="py-2.5 px-3">Tên cột</th>
+<th class="py-2.5 px-3">Kiểu dữ liệu</th>
+<th class="py-2.5 px-3">Bắt buộc</th>
+<th class="py-2.5 px-3">Ví dụ / Ghi chú</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm text-on-surface">
+<tr class="bg-surface-container-low/40"><td class="py-2 px-3 font-label-md">customer_id</td><td class="py-2 px-3">String</td><td class="py-2 px-3">Tùy chọn</td><td class="py-2 px-3">KH_00124 (Không dùng làm đặc trưng)</td></tr>
+<tr><td class="py-2 px-3 font-label-md">recency</td><td class="py-2 px-3">Integer (≥ 0)</td><td class="py-2 px-3 text-secondary font-label-md">Bắt buộc</td><td class="py-2 px-3">14 (Số ngày từ lần mua gần nhất)</td></tr>
+<tr class="bg-surface-container-low/40"><td class="py-2 px-3 font-label-md">tenure</td><td class="py-2 px-3">Integer (≥ 0)</td><td class="py-2 px-3 text-secondary font-label-md">Bắt buộc</td><td class="py-2 px-3">365 (Số ngày gắn bó)</td></tr>
+<tr><td class="py-2 px-3 font-label-md">frequency</td><td class="py-2 px-3">Integer (≥ 1)</td><td class="py-2 px-3 text-secondary font-label-md">Bắt buộc</td><td class="py-2 px-3">8 (Tổng số đơn hàng)</td></tr>
+<tr class="bg-surface-container-low/40"><td class="py-2 px-3 font-label-md">monetary</td><td class="py-2 px-3">Float (≥ 0)</td><td class="py-2 px-3 text-secondary font-label-md">Bắt buộc</td><td class="py-2 px-3">15400000 (Tổng chi tiêu VNĐ)</td></tr>
+<tr><td class="py-2 px-3 font-label-md">aov</td><td class="py-2 px-3">Float (≥ 0)</td><td class="py-2 px-3 text-secondary font-label-md">Bắt buộc</td><td class="py-2 px-3">1925000 (Giá trị đơn trung bình)</td></tr>
+<tr class="bg-surface-container-low/40"><td class="py-2 px-3 font-label-md">monetary_max</td><td class="py-2 px-3">Float (≥ 0)</td><td class="py-2 px-3 text-secondary font-label-md">Bắt buộc</td><td class="py-2 px-3">4200000 (Đơn hàng lớn nhất)</td></tr>
+<tr><td class="py-2 px-3 font-label-md">monetary_std</td><td class="py-2 px-3">Float (≥ 0)</td><td class="py-2 px-3 text-secondary font-label-md">Bắt buộc</td><td class="py-2 px-3">650000 (Độ lệch chuẩn chi tiêu)</td></tr>
+<tr class="bg-surface-container-low/40"><td class="py-2 px-3 font-label-md">discount_ratio</td><td class="py-2 px-3">Float [0, 1]</td><td class="py-2 px-3 text-secondary font-label-md">Bắt buộc</td><td class="py-2 px-3">0.12 (Tỷ lệ đơn có giảm giá)</td></tr>
+<tr><td class="py-2 px-3 font-label-md">pct_online</td><td class="py-2 px-3">Float [0, 1]</td><td class="py-2 px-3 text-secondary font-label-md">Bắt buộc</td><td class="py-2 px-3">0.75 (Tỷ lệ mua hàng trực tuyến)</td></tr>
+<tr class="bg-surface-container-low/40"><td class="py-2 px-3 font-label-md">n_distinct_categories</td><td class="py-2 px-3">Integer (≥ 1)</td><td class="py-2 px-3 text-secondary font-label-md">Bắt buộc</td><td class="py-2 px-3">4 (Số danh mục đã mua)</td></tr>
+<tr><td class="py-2 px-3 font-label-md">has_return</td><td class="py-2 px-3">0 hoặc 1</td><td class="py-2 px-3 text-secondary font-label-md">Bắt buộc</td><td class="py-2 px-3">0 (Không) hoặc 1 (Có trả hàng)</td></tr>
+<tr class="bg-surface-container-low/40"><td class="py-2 px-3 font-label-md">member_level_encoded</td><td class="py-2 px-3">Integer (0–3)</td><td class="py-2 px-3 text-secondary font-label-md">Bắt buộc</td><td class="py-2 px-3">2 (0: Mới, 1: Bạc, 2: Vàng, 3: Kim cương)</td></tr>
+<tr><td class="py-2 px-3 font-label-md">avg_units_per_invoice</td><td class="py-2 px-3">Float (> 0)</td><td class="py-2 px-3 text-secondary font-label-md">Bắt buộc</td><td class="py-2 px-3">3.5 (Số sản phẩm trung bình/đơn)</td></tr>
+</tbody>
+</table>
+</div>
+<div class="px-space-lg py-space-md bg-surface-container-low flex justify-end">
+<button class="px-4 py-2 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg" onclick="toggleFormatModal(false)" type="button">Đã hiểu</button>
+</div>
+</div>
+</div>
+</div>
+<script>
+const requiredColumns = [
+  'recency','tenure','frequency','monetary','aov','monetary_max','monetary_std',
+  'discount_ratio','pct_online','n_distinct_categories','has_return',
+  'member_level_encoded','avg_units_per_invoice'
+];
+const previewColumns = ['customer_id', ...requiredColumns];
+const sampleRows = [
+  ['KH_00101',12,420,9,'18500000','2055556','4800000','780000','0.11','0.89',5,0,3,'4.2'],
+  ['KH_00102',45,210,4,'6200000','1550000','2100000','340000','0.25','0.50',3,0,1,'2.5'],
+  ['KH_00103',8,680,14,'34900000','2492857','6500000','1120000','0.07','0.93',6,1,3,'5.1']
+];
+let previewRows = sampleRows;
+let validRows = [];
+let validationErrors = [];
+let selectedFile = null;
+let scoringTimer = null;
+
+function escapeCell(value) {
+  return String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+}
+
+function parseCsv(text) {
+  const rows = [];
+  let row = [], cell = '', quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { cell += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else cell += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(cell); cell = ''; }
+    else if (ch === '\n' || ch === '\r') {
+      if (ch === '\r' && text[i + 1] === '\n') i++;
+      row.push(cell); cell = '';
+      if (row.some(value => value.trim() !== '')) rows.push(row);
+      row = [];
+    } else cell += ch;
+  }
+  row.push(cell);
+  if (row.some(value => value.trim() !== '')) rows.push(row);
+  return rows;
+}
+
+function renderPreviewTable() {
+  const tbody = document.getElementById('preview-table-body');
+  tbody.innerHTML = previewRows.slice(0, 10).map((row, idx) => {
+    const values = Array.isArray(row) ? row : previewColumns.map(column => row[column] ?? '');
+    const rowBg = idx % 2 ? 'bg-surface-container-low/50' : 'bg-surface-container-lowest';
+    return `<tr class="${rowBg} hover:bg-surface-container-low transition-colors">
+      ${values.map((value, col) => `<td class="py-2.5 px-4 whitespace-nowrap ${col === 0 ? 'sticky left-0 z-10 ' + rowBg : ''}">${escapeCell(value)}</td>`).join('')}
+    </tr>`;
+  }).join('');
+  const label = document.querySelector('#preview-table-section h3');
+  if (label) label.textContent = selectedFile ? 'Xem trước tệp vừa tải' : 'Dữ liệu mẫu';
+  const count = document.querySelector('#preview-table-section .font-label-sm');
+  if (count) count.textContent = `${Math.min(previewRows.length, 10)} dòng đầu · ${previewRows.length.toLocaleString('vi-VN')} dòng hợp lệ`;
+}
+
+function renderErrors(errors) {
+  const section = document.getElementById('error-table-section');
+  const tbody = section.querySelector('tbody');
+  tbody.innerHTML = errors.slice(0, 100).map((error, idx) => `
+    <tr class="${idx % 2 ? 'bg-surface-container-low/50' : 'bg-surface-container-lowest'}">
+      ${error.map(value => `<td class="py-2.5 px-4">${escapeCell(value)}</td>`).join('')}
+    </tr>`).join('');
+  const title = section.querySelector('.font-title-md');
+  if (title) title.textContent = `Phát hiện ${errors.length} lỗi dữ liệu cần khắc phục`;
+  const description = section.querySelector('.font-body-sm');
+  if (description) description.textContent = errors.length > 100
+    ? `Hiển thị 100 lỗi đầu tiên trong tổng số ${errors.length}. Hãy sửa tệp CSV rồi tải lên lại.`
+    : 'Sửa các dòng bên dưới trong tệp CSV rồi tải lên lại để tiếp tục.';
+}
+
+function setBatchState(state) {
+  if (state === 'valid' && !selectedFile && validRows.length === 0) {
+    validRows = sampleRows.map(row => Object.fromEntries(previewColumns.map((column, index) => [column, row[index]])));
+  }
+  if (state === 'error' && !selectedFile && validationErrors.length === 0) {
+    validationErrors = [['2','discount_ratio','1.25','Tỷ lệ phải từ 0 đến 1','Nhập 0.125 cho 12,5%'],['4','frequency','2.5','Cần nhập số nguyên','Nhập số lượng hóa đơn nguyên']];
+    renderErrors(validationErrors);
+  }
+  if (scoringTimer) { clearTimeout(scoringTimer); scoringTimer = null; }
+  document.querySelectorAll('.state-pill').forEach(btn => {
+    const active = btn.getAttribute('data-state-btn') === state;
+    btn.className = active
+      ? 'state-pill px-3 py-1.5 rounded-lg font-label-md text-label-md transition-all bg-primary-container text-on-primary shadow-sm'
+      : 'state-pill px-3 py-1.5 rounded-lg font-label-md text-label-md transition-all text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface';
+  });
+  const meta = document.getElementById('file-metadata-card');
+  const badge = document.getElementById('validation-badge');
+  const progress = document.getElementById('scoring-progress-wrap');
+  const empty = document.getElementById('empty-state-panel');
+  const errors = document.getElementById('error-table-section');
+  const preview = document.getElementById('preview-table-section');
+  const button = document.getElementById('btn-run-scoring');
+  const helper = document.getElementById('action-helper-text');
+  [meta, progress, empty, errors, preview].forEach(el => el.classList.add('hidden'));
+  if (state === 'empty') {
+    empty.classList.remove('hidden'); button.disabled = true;
+    button.className = 'w-full py-3 px-5 rounded-lg font-label-lg text-label-lg flex items-center justify-center gap-2 transition-all bg-surface-container-highest text-on-surface-variant cursor-not-allowed';
+    helper.textContent = 'Tải lên tệp CSV hợp lệ để kiểm tra và chấm điểm.';
+    return;
+  }
+  meta.classList.remove('hidden');
+  if (state === 'checking') {
+    badge.innerHTML = '<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-md text-label-md"><span class="material-symbols-outlined text-[16px] animate-spin">sync</span>Đang kiểm tra...</span>';
+    preview.classList.remove('hidden'); button.disabled = true;
+    helper.textContent = 'Đang kiểm tra 13 đặc trưng bắt buộc và kiểu dữ liệu trong CSV.';
+  } else if (state === 'error') {
+    badge.innerHTML = `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-error-container text-on-error-container font-label-md text-label-md"><span class="material-symbols-outlined text-[16px]">error</span>Có ${validationErrors.length} lỗi</span>`;
+    errors.classList.remove('hidden'); button.disabled = true;
+    helper.textContent = 'Tệp chưa hợp lệ. Sửa lỗi rồi tải lên lại.';
+  } else if (state === 'valid') {
+    badge.innerHTML = '<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md"><span class="material-symbols-outlined text-[16px]">check_circle</span>Hợp lệ · Sẵn sàng</span>';
+    preview.classList.remove('hidden'); button.disabled = !selectedFile;
+    helper.textContent = `${validRows.length.toLocaleString('vi-VN')} d\u00f2ng h\u1ee3p l\u1ec7. S\u1eb5n s\u00e0ng g\u1eedi m\u00f4 h\u00ecnh ch\u1ea5m \u0111i\u1ec3m.`;
+   } else if (state === 'scoring') {
+    badge.innerHTML = '<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-md text-label-md"><span class="material-symbols-outlined text-[16px] animate-spin">sync</span>\u0110ang ch\u1ea5m \u0111i\u1ec3m</span>';
+    preview.classList.remove('hidden'); button.disabled = true;
+    progress.classList.remove('hidden');
+    document.getElementById('progress-bar').style.width = '55%';
+    document.getElementById('progress-text').textContent = '\u0110ang g\u1eedi d\u1eef li\u1ec7u \u0111\u1ebfn m\u00f4 h\u00ecnh...';
+    helper.textContent = 'M\u00f4 h\u00ecnh \u0111ang t\u00ednh x\u00e1c su\u1ea5t quay l\u1ea1i cho t\u1eebng kh\u00e1ch h\u00e0ng.';
+  }
+}
+
+async function handleFileSelect(event) {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+  selectedFile = file;
+  validRows = [];
+  validationErrors = [];
+  previewRows = [];
+  renderPreviewTable();
+  document.getElementById('meta-filename').textContent = file.name;
+  document.getElementById('meta-size').textContent = (file.size / (1024 * 1024)).toLocaleString('vi-VN', {maximumFractionDigits: 2}) + ' MB';
+  document.getElementById('meta-time').textContent = new Date().toLocaleTimeString('vi-VN');
+  setBatchState('checking');
+  try {
+    if (!file.name.toLowerCase().endsWith('.csv')) throw new Error('Chỉ nhận tệp .csv.');
+    const parsed = parseCsv((await file.text()).replace(/^\uFEFF/, ''));
+    if (parsed.length < 2) throw new Error('Tệp cần có hàng tiêu đề và ít nhất một dòng dữ liệu.');
+    const headers = parsed[0].map(value => value.trim().toLowerCase());
+    const duplicateHeaders = headers.filter((header, idx) => headers.indexOf(header) !== idx);
+    duplicateHeaders.forEach(header => validationErrors.push(['1', header, header, 'Tên cột bị lặp', 'Chỉ giữ một cột']));
+    const missing = requiredColumns.filter(column => !headers.includes(column));
+    missing.forEach(column => validationErrors.push(['1', column, '?', 'Thiếu cột bắt buộc', 'Thêm cột vào CSV mẫu']));
+    const allowed = new Set([...requiredColumns, 'customer_id', 'target']);
+    const extra = headers.filter(header => !allowed.has(header));
+    extra.forEach(column => validationErrors.push(['1', column, '?', 'Cột không nằm trong schema mô hình', 'Xóa cột hoặc dùng đúng CSV mẫu']));
+    const indexByName = Object.fromEntries(headers.map((header, idx) => [header, idx]));
+    const specs = {
+      recency:[0,false,Infinity], tenure:[0,false,Infinity], frequency:[1,true,Infinity],
+      monetary:[0,false,Infinity], aov:[0,false,Infinity], monetary_max:[0,false,Infinity],
+      monetary_std:[0,false,Infinity], discount_ratio:[0,false,1], pct_online:[0,false,1],
+      n_distinct_categories:[0,true,Infinity], has_return:[0,true,1],
+      member_level_encoded:[0,true,5], avg_units_per_invoice:[0,false,Infinity]
+    };
+    const rows = parsed.slice(1);
+    if (rows.length > 500000) validationErrors.push(['?','Số dòng',String(rows.length),'Vượt giới hạn 500.000 dòng','Chia nhỏ tệp CSV']);
+    rows.forEach((cells, idx) => {
+      const rowNumber = idx + 2;
+      const record = {};
+      headers.forEach((header, col) => { record[header] = (cells[col] ?? '').trim(); });
+      let rowValid = true;
+      requiredColumns.forEach(column => {
+        const raw = record[column] ?? '';
+        const [min, integer, max] = specs[column];
+        const number = Number(raw);
+        let message = '';
+        if (raw === '' || !Number.isFinite(number)) message = 'Thiếu hoặc không phải số hợp lệ';
+        else if (number < min || number > max) message = `Giá trị phải trong khoảng ${min}–${max === Infinity ? 'không giới hạn' : max}`;
+        else if (integer && !Number.isInteger(number)) message = 'Cần nhập số nguyên';
+        if (message) {
+          rowValid = false;
+          if (validationErrors.length < 1000) validationErrors.push([String(rowNumber), column, raw || '?', message, 'Sửa giá trị theo ghi chú định dạng']);
+        }
+        record[column] = number;
+      });
+      if (rowValid) validRows.push(record);
+    });
+    document.getElementById('meta-rows').textContent = `${rows.length.toLocaleString('vi-VN')} dòng`;
+    if (!validRows.length && !validationErrors.length) validationErrors.push(['?','Dữ liệu','?','Không có dòng hợp lệ','Kiểm tra lại nội dung CSV']);
+    if (validationErrors.length) {
+      renderErrors(validationErrors);
+      setBatchState('error');
+      return;
+    }
+    previewRows = validRows.slice(0, 10).map(record => previewColumns.map(column => record[column] ?? ''));
+    renderPreviewTable();
+    setBatchState('valid');
+    const ignored = headers.includes('target') ? '  Cột target được bỏ qua, không đưa vào mô hình.' : '';
+    if (extra.length === 0) document.getElementById('action-helper-text').textContent += ignored;
+  } catch (error) {
+    validationErrors = [['?','Tệp CSV','?',error.message || 'Không đọc được tệp', 'Kiểm tra mã hóa UTF-8 và định dạng CSV']];
+    renderErrors(validationErrors);
+    setBatchState('error');
+  }
+}
+
+async function startScoringSimulation() {
+  if (!validRows.length || !selectedFile) return;
+  setBatchState('scoring');
+  try {
+    const formData = new FormData();
+    formData.append('file', selectedFile);
+    const response = await fetch('/api/predict-batch', {method: 'POST', body: formData});
+    const body = await response.json();
+    if (!response.ok) {
+      const detail = typeof body.detail === 'string' ? body.detail : JSON.stringify(body.detail);
+      throw new Error(detail || '\u004b\u0068\u00f4ng th\u1ec3 ch\u1ea5m \u0111i\u1ec3m t\u1ec7p n\u00e0y.');
+    }
+    document.getElementById('progress-bar').style.width = '100%';
+    document.getElementById('progress-text').textContent = '\u0110\u00e3 ch\u1ea5m \u0111i\u1ec3m xong';
+    location.href = '/batch-results?job_id=' + encodeURIComponent(body.job_id);
+  } catch (error) {
+    setBatchState('valid');
+    document.getElementById('action-helper-text').textContent = error.message;
+  }
+}
+
+function toggleFormatModal(show) {
+  const modal = document.getElementById('format-modal');
+  modal.classList.toggle('hidden', !show);
+  modal.classList.toggle('flex', show);
+}
+
+function downloadSampleCsv() {
+  const header = ['customer_id', ...requiredColumns].join(',');
+  const row = 'DEMO-001,12,420,9,18500000,2055556,4800000,780000,0.11,0.89,5,0,3,4.2';
+  const blob = new Blob(['\uFEFF' + header + '\n' + row + '\n'], {type:'text/csv;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url; link.download = 'sales_insight_mau.csv'; link.click();
+  URL.revokeObjectURL(url);
+}
+
+renderPreviewTable();
+setBatchState('empty');
+(async function () {
+  try {
+    const res = await fetch('/api/model-info');
+    if (!res.ok) return;
+    const info = await res.json();
+    const threshold = Number(info.threshold);
+    if (!Number.isFinite(threshold)) return;
+    const fmt = threshold.toFixed(2).replace('.', ',');
+    const badge = document.getElementById('header-model-badge');
+    if (badge) badge.textContent = `Mô hình: ${info.model_name} (Ngưỡng ${fmt})`;
+    const scoringEl = document.getElementById('batch-scoring-model-text');
+    if (scoringEl) scoringEl.textContent = `Đang chấm điểm mô hình ${info.model_name}...`;
+  } catch (_) {}
+})();
+</script></div></main></div></body></html>

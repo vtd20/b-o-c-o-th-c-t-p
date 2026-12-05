@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><title>Sales Insight</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700&family=Inter:wght@400;500;600&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@100..900&family=Inter:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"on-primary":"#ffffff","secondary":"#016a61","secondary-fixed-dim":"#84d5ca","tertiary-fixed":"#ffdbce","error-container":"#ffdad6","on-surface":"#191c20","surface-container-highest":"#e1e2e8","on-secondary":"#ffffff","on-tertiary-container":"#aa7866","tertiary-fixed-dim":"#f3baa4","secondary-fixed":"#a0f1e6","primary":"#000000","surface-tint":"#4f5f7a","on-secondary-container":"#0d6f66","on-primary-fixed-variant":"#384762","outline-variant":"#c5c6ce","on-tertiary-fixed":"#311306","surface-dim":"#d8dae0","outline":"#75777e","background":"#f8f9ff","error":"#ba1a1a","surface-container":"#eceef3","tertiary":"#000000","inverse-on-surface":"#eff0f6","inverse-surface":"#2e3135","on-error-container":"#93000a","on-tertiary":"#ffffff","on-surface-variant":"#44474d","surface-container-low":"#f2f3f9","on-primary-fixed":"#0a1c34","primary-fixed-dim":"#b7c7e7","on-background":"#191c20","on-tertiary-fixed-variant":"#653d2d","secondary-container":"#9defe3","primary-fixed":"#d6e3ff","on-secondary-fixed-variant":"#005049","inverse-primary":"#b7c7e7","surface-container-high":"#e7e8ee","tertiary-container":"#311306","on-error":"#ffffff","surface-variant":"#e1e2e8","surface-bright":"#f8f9ff","on-secondary-fixed":"#00201d","primary-container":"#0a1c34","on-primary-container":"#7584a2","surface":"#f8f9ff","surface-container-lowest":"#ffffff"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"gutter":"1.5rem","margin":"1.5rem","space-xl":"2rem","space-md":"1rem","space-sm":"0.5rem","space-lg":"1.5rem","space-xs":"0.25rem"},"fontFamily":{"label-md":["Inter"],"headline-md":["Be Vietnam Pro"],"headline-lg-mobile":["Be Vietnam Pro"],"body-sm":["Inter"],"headline-sm":["Be Vietnam Pro"],"body-lg":["Inter"],"headline-lg":["Be Vietnam Pro"],"body-md":["Inter"],"label-lg":["Inter"],"title-md":["Be Vietnam Pro"],"label-sm":["Inter"]},"fontSize":{"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"500"}],"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"headline-lg-mobile":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"700"}],"body-sm":["12px",{"lineHeight":"18px","fontWeight":"400"}],"headline-sm":["18px",{"lineHeight":"26px","letterSpacing":"-0.01em","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"label-lg":["14px",{"lineHeight":"20px","fontWeight":"500"}],"title-md":["16px",{"lineHeight":"24px","fontWeight":"600"}],"label-sm":["11px",{"lineHeight":"16px","letterSpacing":"0.04em","fontWeight":"600"}]}}}}</script></head><body class="bg-surface font-body-md text-body-md text-on-surface"><aside class="fixed left-0 top-0 h-full w-[260px] bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col pt-space-lg pb-space-xl -translate-x-full lg:translate-x-0 transition-transform duration-200" id="sidebar"><div class="px-space-lg mb-space-xl flex items-center justify-between"><div><div class="font-headline-sm text-headline-sm text-primary-container tracking-tight">Sales Insight</div><div class="font-body-sm text-body-sm text-on-surface-variant">Dự đoán mua lại 90 ngày</div></div><button class="lg:hidden p-1 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" onclick="document.getElementById('sidebar').classList.add('-translate-x-full')"><span class="material-symbols-outlined">close</span></button></div><nav class="flex-1 px-space-md space-y-space-xs overflow-y-auto" data-active-classes="bg-primary-container text-on-primary font-semibold rounded-lg"><a class="flex items-center px-space-md py-space-sm rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="tổng-quan" href="/"><span class="material-symbols-outlined mr-3 text-[20px]">dashboard</span>Tổng quan</a><a class="flex items-center px-space-md py-space-sm rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="dự-đoán-một-khách-hàng" href="/predict-single"><span class="material-symbols-outlined mr-3 text-[20px]">person_search</span>Dự đoán một khách hàng</a><a class="flex items-center px-space-md py-space-sm rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="dự-đoán-theo-lô" href="/predict-batch"><span class="material-symbols-outlined mr-3 text-[20px]">layers</span>Dự đoán theo lô</a><div class="pt-space-md"><button class="w-full flex items-center justify-between px-space-md py-space-xs font-label-sm text-label-sm uppercase text-on-surface-variant hover:text-on-surface transition-colors" onclick="this.nextElementSibling.classList.toggle('hidden');this.querySelector('.chevron').classList.toggle('rotate-180')" type="button"><span>Mô hình & dữ liệu</span><span class="material-symbols-outlined chevron text-[18px] transition-transform">expand_more</span></button><div class="mt-space-xs space-y-space-xs"><a class="flex items-center px-space-md py-space-sm rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="so-sánh-mô-hình" href="/models"><span class="material-symbols-outlined mr-3 text-[20px]">analytics</span>So sánh mô hình</a><a aria-current="page" class="flex items-center px-space-md py-space-sm transition-colors bg-primary-container text-on-primary font-semibold rounded-lg" data-path="dữ-liệu-và-đặc-trưng" href="/features"><span class="material-symbols-outlined mr-3 text-[20px]">dataset</span>Dữ liệu và đặc trưng</a></div></div></nav></aside><div class="pl-0 lg:pl-[260px]"><header class="fixed top-0 left-0 lg:left-[260px] right-0 h-16 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 px-margin flex items-center justify-between"><div class="flex items-center gap-space-md"><button class="lg:hidden p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" onclick="document.getElementById('sidebar').classList.toggle('-translate-x-full')"><span class="material-symbols-outlined">menu</span></button><div class="flex items-center gap-2 font-body-sm text-body-sm text-on-surface-variant"><span>Sales Insight</span><span>/</span><span class="font-label-lg text-label-lg text-on-surface">Tổng quan</span></div></div><div class="flex items-center gap-space-md"><div class="hidden sm:flex items-center gap-2 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md"><span class="w-2 h-2 rounded-full bg-secondary"></span><span id="header-model-badge">Mô hình: PyTorch MLP (Ngưỡng 0,62)</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-16 bg-surface min-h-screen"><div class="w-full px-margin py-space-lg"><div class="flex flex-col w-full">
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg mb-space-xl">
+<div class="lg:col-span-4 bg-primary-container text-on-primary rounded-xl p-space-lg shadow-md flex flex-col justify-between relative overflow-hidden">
+<div class="relative z-10">
+<div class="flex items-center justify-between mb-space-md">
+<span class="px-3 py-1 rounded-full bg-on-primary/10 text-on-primary font-label-sm text-label-sm uppercase tracking-wider">Nguồn dữ liệu • Tuần 4–5</span>
+<span class="material-symbols-outlined text-secondary-fixed text-[22px]">dataset</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-primary mb-space-sm">Kiến trúc dữ liệu & Đặc trưng</h2>
+<p class="font-body-md text-body-md text-primary-fixed-dim">Hệ thống sử dụng dữ liệu giao dịch đã làm sạch, tổng hợp theo từng khách hàng tại ngày chốt để dự đoán xác suất mua lại trong 90 ngày tiếp theo.</p>
+</div>
+<div class="relative z-10 mt-space-lg pt-space-md grid grid-cols-3 gap-space-sm">
+<div class="bg-on-primary/10 rounded-lg p-space-sm">
+<div class="font-headline-sm text-headline-sm text-on-primary tabular-nums">13</div>
+<div class="font-label-sm text-label-sm text-primary-fixed-dim">Đặc trưng</div>
+</div>
+<div class="bg-on-primary/10 rounded-lg p-space-sm">
+<div class="font-headline-sm text-headline-sm text-secondary-fixed tabular-nums">90</div>
+<div class="font-label-sm text-label-sm text-primary-fixed-dim">Ngày dự báo</div>
+</div>
+<div class="bg-on-primary/10 rounded-lg p-space-sm">
+<div class="font-headline-sm text-headline-sm text-on-primary tabular-nums">Q4</div>
+<div class="font-label-sm text-label-sm text-primary-fixed-dim">Tập kiểm tra</div>
+</div>
+</div>
+<svg aria-hidden="true" class="absolute -right-8 -bottom-8 w-44 h-44 text-on-primary/5 pointer-events-none" fill="currentColor" viewbox="0 0 120 120">
+<circle cx="60" cy="60" r="52"></circle>
+<circle cx="60" cy="60" fill="none" r="34" stroke="currentColor" stroke-width="4"></circle>
+</svg>
+</div>
+<div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+<div class="flex items-start gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">cleaning_services</span>
+</div>
+<div class="min-w-0">
+<div class="font-label-sm text-label-sm uppercase text-on-surface-variant mb-1">01 / Làm sạch dữ liệu</div>
+<p class="font-body-md text-body-md text-on-surface">Dữ liệu mô hình tạo từ hóa đơn và dòng sản phẩm đã làm sạch ở tuần 4–5.</p>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+<div class="flex items-start gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed text-on-primary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">storage</span>
+</div>
+<div class="min-w-0">
+<div class="font-label-sm text-label-sm uppercase text-on-surface-variant mb-1">02 / Phân chia tập dữ liệu</div>
+<p class="font-body-md text-body-md text-on-surface"><code class="px-1.5 py-0.5 rounded bg-surface-container text-primary-container font-label-md text-label-md">train_full.parquet</code> dùng huấn luyện; <code class="px-1.5 py-0.5 rounded bg-surface-container text-primary-container font-label-md text-label-md">test_full.parquet</code> dùng đánh giá cuối (tập kiểm tra quý 4 giữ tỷ lệ lớp tự nhiên).</p>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+<div class="flex items-start gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">event_available</span>
+</div>
+<div class="min-w-0">
+<div class="font-label-sm text-label-sm uppercase text-on-surface-variant mb-1">03 / Đơn vị quan sát</div>
+<p class="font-body-md text-body-md text-on-surface">Mỗi dòng biểu diễn một khách hàng tại một ngày chốt; đặc trưng chỉ dùng giao dịch đến ngày chốt.</p>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+<div class="flex items-start gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">shield</span>
+</div>
+<div class="min-w-0">
+<div class="font-label-sm text-label-sm uppercase text-on-surface-variant mb-1">04 / Biến mục tiêu & Định danh</div>
+<p class="font-body-md text-body-md text-on-surface"><code class="px-1.5 py-0.5 rounded bg-surface-container text-primary-container font-label-md text-label-md">target</code> biểu diễn việc có mua hàng hợp lệ trong 90 ngày sau ngày chốt và không được đưa vào đầu vào dự đoán. <code class="px-1.5 py-0.5 rounded bg-surface-container text-primary-container font-label-md text-label-md">customer_id</code> dùng nhận diện, không phải đặc trưng mô hình.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="mb-space-xl">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md mb-space-md">
+<div>
+<div class="font-label-sm text-label-sm uppercase text-secondary mb-1">Danh mục kỹ thuật</div>
+<div class="flex items-center gap-space-sm">
+<h2 class="font-headline-md text-headline-md text-on-surface">Từ điển đặc trưng</h2>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-label-md tabular-nums" id="feature-count-badge">13 đặc trưng</span>
+</div>
+</div>
+<div aria-label="Lọc nhóm đặc trưng" class="flex flex-wrap items-center gap-space-sm" id="feature-filter-pills" role="tablist">
+<button class="filter-pill px-4 py-2 rounded-full font-label-lg text-label-lg bg-primary-container text-on-primary shadow-sm transition-colors" data-group="all" type="button">Tất cả</button>
+<button class="filter-pill px-4 py-2 rounded-full font-label-lg text-label-lg bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-group="history" type="button">Lịch sử mua hàng</button>
+<button class="filter-pill px-4 py-2 rounded-full font-label-lg text-label-lg bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-group="value" type="button">Giá trị mua hàng</button>
+<button class="filter-pill px-4 py-2 rounded-full font-label-lg text-label-lg bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-group="behavior" type="button">Hành vi và sản phẩm</button>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse min-w-[760px]">
+<thead>
+<tr class="bg-surface-container-low">
+<th class="px-space-lg py-space-md font-label-sm text-label-sm uppercase text-on-surface-variant w-[18%]">Đặc trưng</th>
+<th class="px-space-md py-space-md font-label-sm text-label-sm uppercase text-on-surface-variant w-[18%]">Tên cột</th>
+<th class="px-space-md py-space-md font-label-sm text-label-sm uppercase text-on-surface-variant w-[32%]">Cách tính/ý nghĩa</th>
+<th class="px-space-lg py-space-md font-label-sm text-label-sm uppercase text-on-surface-variant w-[32%]">Cách diễn giải</th>
+</tr>
+</thead>
+<tbody id="feature-dictionary-body">
+<tr class="feature-row hover:bg-surface-container-low/70 transition-colors" data-group="history">
+<td class="px-space-lg py-space-md font-title-md text-title-md text-on-surface">Độ gần đây</td>
+<td class="px-space-md py-space-md"><code class="px-2 py-1 rounded bg-surface-container text-primary-container font-label-md text-label-md">recency</code></td>
+<td class="px-space-md py-space-md font-body-md text-body-md text-on-surface">Số ngày từ lần mua hợp lệ gần nhất đến ngày chốt.</td>
+<td class="px-space-lg py-space-md font-body-md text-body-md text-on-surface-variant">Giá trị càng nhỏ cho thấy khách hàng vừa mới giao dịch gần đây, khả năng quay lại cao hơn.</td>
+</tr>
+<tr class="feature-row bg-surface-container-low/30 hover:bg-surface-container-low/70 transition-colors" data-group="history">
+<td class="px-space-lg py-space-md font-title-md text-title-md text-on-surface">Thâm niên</td>
+<td class="px-space-md py-space-md"><code class="px-2 py-1 rounded bg-surface-container text-primary-container font-label-md text-label-md">tenure</code></td>
+<td class="px-space-md py-space-md font-body-md text-body-md text-on-surface">Số ngày từ lần mua hợp lệ đầu tiên đến ngày chốt.</td>
+<td class="px-space-lg py-space-md font-body-md text-body-md text-on-surface-variant">Phản ánh thời gian gắn bó của khách hàng với hệ thống tính đến thời điểm dự báo.</td>
+</tr>
+<tr class="feature-row hover:bg-surface-container-low/70 transition-colors" data-group="history">
+<td class="px-space-lg py-space-md font-title-md text-title-md text-on-surface">Tần suất mua</td>
+<td class="px-space-md py-space-md"><code class="px-2 py-1 rounded bg-surface-container text-primary-container font-label-md text-label-md">frequency</code></td>
+<td class="px-space-md py-space-md font-body-md text-body-md text-on-surface">Tổng số hóa đơn mua hàng hợp lệ tính đến ngày chốt.</td>
+<td class="px-space-lg py-space-md font-body-md text-body-md text-on-surface-variant">Tần suất càng cao thể hiện thói quen mua sắm lặp lại ổn định.</td>
+</tr>
+<tr class="feature-row bg-surface-container-low/30 hover:bg-surface-container-low/70 transition-colors" data-group="value">
+<td class="px-space-lg py-space-md font-title-md text-title-md text-on-surface">Tổng chi tiêu</td>
+<td class="px-space-md py-space-md"><code class="px-2 py-1 rounded bg-surface-container text-primary-container font-label-md text-label-md">monetary</code></td>
+<td class="px-space-md py-space-md font-body-md text-body-md text-on-surface">Tổng giá trị chi tiêu ròng của các hóa đơn hợp lệ đến ngày chốt.</td>
+<td class="px-space-lg py-space-md font-body-md text-body-md text-on-surface-variant">Đo lường tổng đóng góp doanh thu tích lũy của khách hàng.</td>
+</tr>
+<tr class="feature-row hover:bg-surface-container-low/70 transition-colors" data-group="value">
+<td class="px-space-lg py-space-md font-title-md text-title-md text-on-surface">Giá trị đơn trung bình</td>
+<td class="px-space-md py-space-md"><code class="px-2 py-1 rounded bg-surface-container text-primary-container font-label-md text-label-md">aov</code></td>
+<td class="px-space-md py-space-md font-body-md text-body-md text-on-surface">Giá trị trung bình trên mỗi hóa đơn hợp lệ (<code class="font-label-md text-label-md">monetary / frequency</code>).</td>
+<td class="px-space-lg py-space-md font-body-md text-body-md text-on-surface-variant">Cho biết quy mô chi tiêu điển hình trong một lần mua của khách hàng.</td>
+</tr>
+<tr class="feature-row bg-surface-container-low/30 hover:bg-surface-container-low/70 transition-colors" data-group="value">
+<td class="px-space-lg py-space-md font-title-md text-title-md text-on-surface">Đơn hàng lớn nhất</td>
+<td class="px-space-md py-space-md"><code class="px-2 py-1 rounded bg-surface-container text-primary-container font-label-md text-label-md">monetary_max</code></td>
+<td class="px-space-md py-space-md font-body-md text-body-md text-on-surface">Giá trị lớn nhất trong các hóa đơn hợp lệ tính đến ngày chốt.</td>
+<td class="px-space-lg py-space-md font-body-md text-body-md text-on-surface-variant">Thể hiện mức trần sức mua hoặc các đơn hàng đột biến giá trị cao.</td>
+</tr>
+<tr class="feature-row hover:bg-surface-container-low/70 transition-colors" data-group="value">
+<td class="px-space-lg py-space-md font-title-md text-title-md text-on-surface">Độ biến động chi tiêu</td>
+<td class="px-space-md py-space-md"><code class="px-2 py-1 rounded bg-surface-container text-primary-container font-label-md text-label-md">monetary_std</code></td>
+<td class="px-space-md py-space-md font-body-md text-body-md text-on-surface">Độ lệch chuẩn giá trị các hóa đơn hợp lệ tính đến ngày chốt.</td>
+<td class="px-space-lg py-space-md font-body-md text-body-md text-on-surface-variant">Giá trị thấp cho thấy mức chi tiêu đồng đều; cao phản ánh sự chênh lệch lớn giữa các đơn.</td>
+</tr>
+<tr class="feature-row bg-surface-container-low/30 hover:bg-surface-container-low/70 transition-colors" data-group="behavior">
+<td class="px-space-lg py-space-md font-title-md text-title-md text-on-surface">Tỷ lệ chiết khấu</td>
+<td class="px-space-md py-space-md"><code class="px-2 py-1 rounded bg-surface-container text-primary-container font-label-md text-label-md">discount_ratio</code></td>
+<td class="px-space-md py-space-md font-body-md text-body-md text-on-surface">Tỷ lệ tổng tiền giảm giá trên tổng giá trị gốc trước giảm giá.</td>
+<td class="px-space-lg py-space-md font-body-md text-body-md text-on-surface-variant">Phản ánh mức độ nhạy cảm với khuyến mãi hoặc ưu đãi giá của khách hàng.</td>
+</tr>
+<tr class="feature-row hover:bg-surface-container-low/70 transition-colors" data-group="behavior">
+<td class="px-space-lg py-space-md font-title-md text-title-md text-on-surface">Tỷ lệ mua trực tuyến</td>
+<td class="px-space-md py-space-md"><code class="px-2 py-1 rounded bg-surface-container text-primary-container font-label-md text-label-md">pct_online</code></td>
+<td class="px-space-md py-space-md font-body-md text-body-md text-on-surface">Tỷ trọng số hóa đơn phát sinh qua kênh trực tuyến trên tổng số hóa đơn.</td>
+<td class="px-space-lg py-space-md font-body-md text-body-md text-on-surface-variant">Cho biết mức độ ưa chuộng kênh số so với mua trực tiếp tại điểm bán.</td>
+</tr>
+<tr class="feature-row bg-surface-container-low/30 hover:bg-surface-container-low/70 transition-colors" data-group="behavior">
+<td class="px-space-lg py-space-md font-title-md text-title-md text-on-surface">Số nhóm hàng đã mua</td>
+<td class="px-space-md py-space-md"><code class="px-2 py-1 rounded bg-surface-container text-primary-container font-label-md text-label-md">n_distinct_categories</code></td>
+<td class="px-space-md py-space-md font-body-md text-body-md text-on-surface">Số lượng danh mục sản phẩm khác nhau khách hàng từng mua đến ngày chốt.</td>
+<td class="px-space-lg py-space-md font-body-md text-body-md text-on-surface-variant">Độ đa dạng danh mục cao thường đi kèm mức độ gắn kết rộng hơn với hệ sinh thái sản phẩm.</td>
+</tr>
+<tr class="feature-row hover:bg-surface-container-low/70 transition-colors" data-group="behavior">
+<td class="px-space-lg py-space-md font-title-md text-title-md text-on-surface">Từng trả hàng</td>
+<td class="px-space-md py-space-md"><code class="px-2 py-1 rounded bg-surface-container text-primary-container font-label-md text-label-md">has_return</code></td>
+<td class="px-space-md py-space-md font-body-md text-body-md text-on-surface">Biến nhị phân (0/1) cho biết khách hàng có phát sinh giao dịch hoàn/trả hàng hay không.</td>
+<td class="px-space-lg py-space-md font-body-md text-body-md text-on-surface-variant">Ghi nhận lịch sử hoàn trả để phản ánh trải nghiệm sản phẩm hoặc hành vi đổi trả.</td>
+</tr>
+<tr class="feature-row bg-surface-container-low/30 hover:bg-surface-container-low/70 transition-colors" data-group="behavior">
+<td class="px-space-lg py-space-md font-title-md text-title-md text-on-surface">Hạng thành viên</td>
+<td class="px-space-md py-space-md"><code class="px-2 py-1 rounded bg-surface-container text-primary-container font-label-md text-label-md">member_level_encoded</code></td>
+<td class="px-space-md py-space-md font-body-md text-body-md text-on-surface">Mã hóa thứ tự cấp bậc thành viên của khách hàng tại ngày chốt.</td>
+<td class="px-space-lg py-space-md font-body-md text-body-md text-on-surface-variant">Hạng thành viên cao thường tương ứng với quyền lợi tốt hơn và xu hướng duy trì mua sắm.</td>
+</tr>
+<tr class="feature-row hover:bg-surface-container-low/70 transition-colors" data-group="behavior">
+<td class="px-space-lg py-space-md font-title-md text-title-md text-on-surface">Số sản phẩm/hóa đơn</td>
+<td class="px-space-md py-space-md"><code class="px-2 py-1 rounded bg-surface-container text-primary-container font-label-md text-label-md">avg_units_per_invoice</code></td>
+<td class="px-space-md py-space-md font-body-md text-body-md text-on-surface">Số lượng đơn vị sản phẩm trung bình trên mỗi hóa đơn hợp lệ.</td>
+<td class="px-space-lg py-space-md font-body-md text-body-md text-on-surface-variant">Phản ánh kích thước giỏ hàng theo số lượng mặt hàng trong mỗi lần giao dịch.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section>
+<div class="mb-space-md">
+<div class="font-label-sm text-label-sm uppercase text-secondary mb-1">Phân tích trọng số MLP</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Độ quan trọng của đặc trưng</h2>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<div class="lg:col-span-7 bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-lg">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Biểu đồ độ lớn tương đối</h3>
+<span class="px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">Top 3 nổi bật</span>
+</div>
+<div class="space-y-space-sm">
+<div class="flex items-center gap-space-md">
+<div class="w-44 shrink-0 font-label-md text-label-md text-on-surface truncate">member_level_encoded</div>
+<div class="flex-1 bg-surface-container-low rounded-full h-3 overflow-hidden">
+<div class="bg-secondary h-3 rounded-full" style="width: 100%"></div>
+</div>
+<div class="w-20 text-right font-label-md text-label-md text-on-surface tabular-nums">0,157098</div>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="w-44 shrink-0 font-label-md text-label-md text-on-surface truncate">frequency</div>
+<div class="flex-1 bg-surface-container-low rounded-full h-3 overflow-hidden">
+<div class="bg-secondary h-3 rounded-full" style="width: 89.398%"></div>
+</div>
+<div class="w-20 text-right font-label-md text-label-md text-on-surface tabular-nums">0,140443</div>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="w-44 shrink-0 font-label-md text-label-md text-on-surface truncate">has_return</div>
+<div class="flex-1 bg-surface-container-low rounded-full h-3 overflow-hidden">
+<div class="bg-secondary h-3 rounded-full" style="width: 82.167%"></div>
+</div>
+<div class="w-20 text-right font-label-md text-label-md text-on-surface tabular-nums">0,129083</div>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="w-44 shrink-0 font-label-md text-label-md text-on-surface-variant truncate">tenure</div>
+<div class="flex-1 bg-surface-container-low rounded-full h-3 overflow-hidden">
+<div class="bg-primary-container/80 h-3 rounded-full" style="width: 81.394%"></div>
+</div>
+<div class="w-20 text-right font-label-md text-label-md text-on-surface-variant tabular-nums">0,127868</div>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="w-44 shrink-0 font-label-md text-label-md text-on-surface-variant truncate">n_distinct_categories</div>
+<div class="flex-1 bg-surface-container-low rounded-full h-3 overflow-hidden">
+<div class="bg-primary-container/80 h-3 rounded-full" style="width: 78.231%"></div>
+</div>
+<div class="w-20 text-right font-label-md text-label-md text-on-surface-variant tabular-nums">0,122899</div>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="w-44 shrink-0 font-label-md text-label-md text-on-surface-variant truncate">aov</div>
+<div class="flex-1 bg-surface-container-low rounded-full h-3 overflow-hidden">
+<div class="bg-primary-container/80 h-3 rounded-full" style="width: 76.773%"></div>
+</div>
+<div class="w-20 text-right font-label-md text-label-md text-on-surface-variant tabular-nums">0,120609</div>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="w-44 shrink-0 font-label-md text-label-md text-on-surface-variant truncate">monetary</div>
+<div class="flex-1 bg-surface-container-low rounded-full h-3 overflow-hidden">
+<div class="bg-primary-container/75 h-3 rounded-full" style="width: 73.401%"></div>
+</div>
+<div class="w-20 text-right font-label-md text-label-md text-on-surface-variant tabular-nums">0,115312</div>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="w-44 shrink-0 font-label-md text-label-md text-on-surface-variant truncate">pct_online</div>
+<div class="flex-1 bg-surface-container-low rounded-full h-3 overflow-hidden">
+<div class="bg-primary-container/75 h-3 rounded-full" style="width: 70.498%"></div>
+</div>
+<div class="w-20 text-right font-label-md text-label-md text-on-surface-variant tabular-nums">0,110751</div>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="w-44 shrink-0 font-label-md text-label-md text-on-surface-variant truncate">recency</div>
+<div class="flex-1 bg-surface-container-low rounded-full h-3 overflow-hidden">
+<div class="bg-primary-container/70 h-3 rounded-full" style="width: 68.838%"></div>
+</div>
+<div class="w-20 text-right font-label-md text-label-md text-on-surface-variant tabular-nums">0,108143</div>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="w-44 shrink-0 font-label-md text-label-md text-on-surface-variant truncate">monetary_max</div>
+<div class="flex-1 bg-surface-container-low rounded-full h-3 overflow-hidden">
+<div class="bg-primary-container/65 h-3 rounded-full" style="width: 68.297%"></div>
+</div>
+<div class="w-20 text-right font-label-md text-label-md text-on-surface-variant tabular-nums">0,107294</div>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="w-44 shrink-0 font-label-md text-label-md text-on-surface-variant truncate">discount_ratio</div>
+<div class="flex-1 bg-surface-container-low rounded-full h-3 overflow-hidden">
+<div class="bg-primary-container/65 h-3 rounded-full" style="width: 67.269%"></div>
+</div>
+<div class="w-20 text-right font-label-md text-label-md text-on-surface-variant tabular-nums">0,105679</div>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="w-44 shrink-0 font-label-md text-label-md text-on-surface-variant truncate">monetary_std</div>
+<div class="flex-1 bg-surface-container-low rounded-full h-3 overflow-hidden">
+<div class="bg-primary-container/60 h-3 rounded-full" style="width: 66.518%"></div>
+</div>
+<div class="w-20 text-right font-label-md text-label-md text-on-surface-variant tabular-nums">0,104499</div>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="w-44 shrink-0 font-label-md text-label-md text-on-surface-variant truncate">avg_units_per_invoice</div>
+<div class="flex-1 bg-surface-container-low rounded-full h-3 overflow-hidden">
+<div class="bg-primary-container/55 h-3 rounded-full" style="width: 65.254%"></div>
+</div>
+<div class="w-20 text-right font-label-md text-label-md text-on-surface-variant tabular-nums">0,102513</div>
+</div>
+</div>
+</div>
+<div class="mt-space-lg bg-surface-container-low rounded-lg p-space-md flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px] mt-0.5 shrink-0">info</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Ước lượng từ trung bình trị tuyệt đối trọng số lớp đầu vào của MLP (gộp trung bình theo đặc trưng gốc sau One-Hot). Đây là thứ hạng mô tả, không chứng minh quan hệ nhân quả.</p>
+</div>
+</div>
+<div class="lg:col-span-5 bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col">
+<div class="px-space-lg py-space-md bg-surface-container-low flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Bảng xếp hạng</h3>
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant">Giảm dần</span>
+</div>
+<div class="overflow-x-auto flex-1">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/50">
+<th class="px-space-lg py-space-sm font-label-sm text-label-sm uppercase text-on-surface-variant w-16">Hạng</th>
+<th class="px-space-md py-space-sm font-label-sm text-label-sm uppercase text-on-surface-variant">Đặc trưng</th>
+<th class="px-space-lg py-space-sm font-label-sm text-label-sm uppercase text-on-surface-variant text-right">Điểm số</th>
+</tr>
+</thead>
+<tbody>
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="px-space-lg py-2.5"><span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm tabular-nums">1</span></td>
+<td class="px-space-md py-2.5 font-label-md text-label-md text-on-surface">member_level_encoded</td>
+<td class="px-space-lg py-2.5 font-label-md text-label-md text-on-surface text-right tabular-nums">0,157098</td>
+</tr>
+<tr class="bg-surface-container-low/30 hover:bg-surface-container-low/60 transition-colors">
+<td class="px-space-lg py-2.5"><span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm tabular-nums">2</span></td>
+<td class="px-space-md py-2.5 font-label-md text-label-md text-on-surface">frequency</td>
+<td class="px-space-lg py-2.5 font-label-md text-label-md text-on-surface text-right tabular-nums">0,140443</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="px-space-lg py-2.5"><span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm tabular-nums">3</span></td>
+<td class="px-space-md py-2.5 font-label-md text-label-md text-on-surface">has_return</td>
+<td class="px-space-lg py-2.5 font-label-md text-label-md text-on-surface text-right tabular-nums">0,129083</td>
+</tr>
+<tr class="bg-surface-container-low/30 hover:bg-surface-container-low/60 transition-colors">
+<td class="px-space-lg py-2.5 font-label-md text-label-md text-on-surface-variant tabular-nums">4</td>
+<td class="px-space-md py-2.5 font-label-md text-label-md text-on-surface">tenure</td>
+<td class="px-space-lg py-2.5 font-label-md text-label-md text-on-surface-variant text-right tabular-nums">0,127868</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="px-space-lg py-2.5 font-label-md text-label-md text-on-surface-variant tabular-nums">5</td>
+<td class="px-space-md py-2.5 font-label-md text-label-md text-on-surface">n_distinct_categories</td>
+<td class="px-space-lg py-2.5 font-label-md text-label-md text-on-surface-variant text-right tabular-nums">0,122899</td>
+</tr>
+<tr class="bg-surface-container-low/30 hover:bg-surface-container-low/60 transition-colors">
+<td class="px-space-lg py-2.5 font-label-md text-label-md text-on-surface-variant tabular-nums">6</td>
+<td class="px-space-md py-2.5 font-label-md text-label-md text-on-surface">aov</td>
+<td class="px-space-lg py-2.5 font-label-md text-label-md text-on-surface-variant text-right tabular-nums">0,120609</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="px-space-lg py-2.5 font-label-md text-label-md text-on-surface-variant tabular-nums">7</td>
+<td class="px-space-md py-2.5 font-label-md text-label-md text-on-surface">monetary</td>
+<td class="px-space-lg py-2.5 font-label-md text-label-md text-on-surface-variant text-right tabular-nums">0,115312</td>
+</tr>
+<tr class="bg-surface-container-low/30 hover:bg-surface-container-low/60 transition-colors">
+<td class="px-space-lg py-2.5 font-label-md text-label-md text-on-surface-variant tabular-nums">8</td>
+<td class="px-space-md py-2.5 font-label-md text-label-md text-on-surface">pct_online</td>
+<td class="px-space-lg py-2.5 font-label-md text-label-md text-on-surface-variant text-right tabular-nums">0,110751</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="px-space-lg py-2.5 font-label-md text-label-md text-on-surface-variant tabular-nums">9</td>
+<td class="px-space-md py-2.5 font-label-md text-label-md text-on-surface">recency</td>
+<td class="px-space-lg py-2.5 font-label-md text-label-md text-on-surface-variant text-right tabular-nums">0,108143</td>
+</tr>
+<tr class="bg-surface-container-low/30 hover:bg-surface-container-low/60 transition-colors">
+<td class="px-space-lg py-2.5 font-label-md text-label-md text-on-surface-variant tabular-nums">10</td>
+<td class="px-space-md py-2.5 font-label-md text-label-md text-on-surface">monetary_max</td>
+<td class="px-space-lg py-2.5 font-label-md text-label-md text-on-surface-variant text-right tabular-nums">0,107294</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="px-space-lg py-2.5 font-label-md text-label-md text-on-surface-variant tabular-nums">11</td>
+<td class="px-space-md py-2.5 font-label-md text-label-md text-on-surface">discount_ratio</td>
+<td class="px-space-lg py-2.5 font-label-md text-label-md text-on-surface-variant text-right tabular-nums">0,105679</td>
+</tr>
+<tr class="bg-surface-container-low/30 hover:bg-surface-container-low/60 transition-colors">
+<td class="px-space-lg py-2.5 font-label-md text-label-md text-on-surface-variant tabular-nums">12</td>
+<td class="px-space-md py-2.5 font-label-md text-label-md text-on-surface">monetary_std</td>
+<td class="px-space-lg py-2.5 font-label-md text-label-md text-on-surface-variant text-right tabular-nums">0,104499</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="px-space-lg py-2.5 font-label-md text-label-md text-on-surface-variant tabular-nums">13</td>
+<td class="px-space-md py-2.5 font-label-md text-label-md text-on-surface">avg_units_per_invoice</td>
+<td class="px-space-lg py-2.5 font-label-md text-label-md text-on-surface-variant text-right tabular-nums">0,102513</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<script>
+    (function () {
+      const pills = document.querySelectorAll('#feature-filter-pills .filter-pill');
+      const rows = document.querySelectorAll('#feature-dictionary-body .feature-row');
+      const badge = document.getElementById('feature-count-badge');
+
+      pills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          const group = pill.getAttribute('data-group');
+
+          pills.forEach(function (p) {
+            p.classList.remove('bg-primary-container', 'text-on-primary', 'shadow-sm');
+            p.classList.add('bg-surface-container-lowest', 'text-on-surface-variant');
+          });
+          pill.classList.remove('bg-surface-container-lowest', 'text-on-surface-variant');
+          pill.classList.add('bg-primary-container', 'text-on-primary', 'shadow-sm');
+
+          let visibleCount = 0;
+          rows.forEach(function (row) {
+            const match = group === 'all' || row.getAttribute('data-group') === group;
+            row.classList.toggle('hidden', !match);
+            if (match) {
+              visibleCount += 1;
+            }
+          });
+
+          if (badge) {
+            badge.textContent = visibleCount + ' đặc trưng';
+          }
+        });
+      });
+    })();
+  </script>
+</div></div></main></div></body></html>

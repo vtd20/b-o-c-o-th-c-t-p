@@ -1,0 +1,14 @@
+{
+    "sqltools.connections": [
+        {
+            "ssh": "Disabled",
+            "previewLimit": 50,
+            "server": "103.157.218.57",
+            "port": 5433,
+            "driver": "PostgreSQL",
+            "name": "EDA_Sales_2025",
+            "database": "dev",
+            "username": "dev"
+        }
+    ]
+}

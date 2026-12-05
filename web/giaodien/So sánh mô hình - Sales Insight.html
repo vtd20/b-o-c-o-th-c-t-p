@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><title>Sales Insight</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700&family=Inter:wght@400;500;600&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@100..900&family=Inter:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"on-primary":"#ffffff","secondary":"#016a61","secondary-fixed-dim":"#84d5ca","tertiary-fixed":"#ffdbce","error-container":"#ffdad6","on-surface":"#191c20","surface-container-highest":"#e1e2e8","on-secondary":"#ffffff","on-tertiary-container":"#aa7866","tertiary-fixed-dim":"#f3baa4","secondary-fixed":"#a0f1e6","primary":"#000000","surface-tint":"#4f5f7a","on-secondary-container":"#0d6f66","on-primary-fixed-variant":"#384762","outline-variant":"#c5c6ce","on-tertiary-fixed":"#311306","surface-dim":"#d8dae0","outline":"#75777e","background":"#f8f9ff","error":"#ba1a1a","surface-container":"#eceef3","tertiary":"#000000","inverse-on-surface":"#eff0f6","inverse-surface":"#2e3135","on-error-container":"#93000a","on-tertiary":"#ffffff","on-surface-variant":"#44474d","surface-container-low":"#f2f3f9","on-primary-fixed":"#0a1c34","primary-fixed-dim":"#b7c7e7","on-background":"#191c20","on-tertiary-fixed-variant":"#653d2d","secondary-container":"#9defe3","primary-fixed":"#d6e3ff","on-secondary-fixed-variant":"#005049","inverse-primary":"#b7c7e7","surface-container-high":"#e7e8ee","tertiary-container":"#311306","on-error":"#ffffff","surface-variant":"#e1e2e8","surface-bright":"#f8f9ff","on-secondary-fixed":"#00201d","primary-container":"#0a1c34","on-primary-container":"#7584a2","surface":"#f8f9ff","surface-container-lowest":"#ffffff"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"gutter":"1.5rem","margin":"1.5rem","space-xl":"2rem","space-md":"1rem","space-sm":"0.5rem","space-lg":"1.5rem","space-xs":"0.25rem"},"fontFamily":{"label-md":["Inter"],"headline-md":["Be Vietnam Pro"],"headline-lg-mobile":["Be Vietnam Pro"],"body-sm":["Inter"],"headline-sm":["Be Vietnam Pro"],"body-lg":["Inter"],"headline-lg":["Be Vietnam Pro"],"body-md":["Inter"],"label-lg":["Inter"],"title-md":["Be Vietnam Pro"],"label-sm":["Inter"]},"fontSize":{"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"500"}],"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"headline-lg-mobile":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"700"}],"body-sm":["12px",{"lineHeight":"18px","fontWeight":"400"}],"headline-sm":["18px",{"lineHeight":"26px","letterSpacing":"-0.01em","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"label-lg":["14px",{"lineHeight":"20px","fontWeight":"500"}],"title-md":["16px",{"lineHeight":"24px","fontWeight":"600"}],"label-sm":["11px",{"lineHeight":"16px","letterSpacing":"0.04em","fontWeight":"600"}]}}}}</script></head><body class="bg-surface font-body-md text-body-md text-on-surface"><aside class="fixed left-0 top-0 h-full w-[260px] bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col pt-space-lg pb-space-xl -translate-x-full lg:translate-x-0 transition-transform duration-200" id="sidebar"><div class="px-space-lg mb-space-xl flex items-center justify-between"><div><div class="font-headline-sm text-headline-sm text-primary-container tracking-tight">Sales Insight</div><div class="font-body-sm text-body-sm text-on-surface-variant">Dự đoán mua lại 90 ngày</div></div><button class="lg:hidden p-1 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" onclick="document.getElementById('sidebar').classList.add('-translate-x-full')"><span class="material-symbols-outlined">close</span></button></div><nav class="flex-1 px-space-md space-y-space-xs overflow-y-auto" data-active-classes="bg-primary-container text-on-primary font-semibold rounded-lg"><a class="flex items-center px-space-md py-space-sm rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="tổng-quan" href="/"><span class="material-symbols-outlined mr-3 text-[20px]">dashboard</span>Tổng quan</a><a class="flex items-center px-space-md py-space-sm rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="dự-đoán-một-khách-hàng" href="/predict-single"><span class="material-symbols-outlined mr-3 text-[20px]">person_search</span>Dự đoán một khách hàng</a><a class="flex items-center px-space-md py-space-sm rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="dự-đoán-theo-lô" href="/predict-batch"><span class="material-symbols-outlined mr-3 text-[20px]">layers</span>Dự đoán theo lô</a><div class="pt-space-md"><button class="w-full flex items-center justify-between px-space-md py-space-xs font-label-sm text-label-sm uppercase text-on-surface-variant hover:text-on-surface transition-colors" onclick="this.nextElementSibling.classList.toggle('hidden');this.querySelector('.chevron').classList.toggle('rotate-180')" type="button"><span>Mô hình & dữ liệu</span><span class="material-symbols-outlined chevron text-[18px] transition-transform">expand_more</span></button><div class="mt-space-xs space-y-space-xs"><a aria-current="page" class="flex items-center px-space-md py-space-sm transition-colors bg-primary-container text-on-primary font-semibold rounded-lg" data-path="so-sánh-mô-hình" href="/models"><span class="material-symbols-outlined mr-3 text-[20px]">analytics</span>So sánh mô hình</a><a class="flex items-center px-space-md py-space-sm rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="dữ-liệu-và-đặc-trưng" href="/features"><span class="material-symbols-outlined mr-3 text-[20px]">dataset</span>Dữ liệu và đặc trưng</a></div></div></nav></aside><div class="pl-0 lg:pl-[260px]"><header class="fixed top-0 left-0 lg:left-[260px] right-0 h-16 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 px-margin flex items-center justify-between"><div class="flex items-center gap-space-md"><button class="lg:hidden p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" onclick="document.getElementById('sidebar').classList.toggle('-translate-x-full')"><span class="material-symbols-outlined">menu</span></button><div class="flex items-center gap-2 font-body-sm text-body-sm text-on-surface-variant"><span>Sales Insight</span><span>/</span><span class="font-label-lg text-label-lg text-on-surface">Tổng quan</span></div></div><div class="flex items-center gap-space-md"><div class="hidden sm:flex items-center gap-2 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md"><span class="w-2 h-2 rounded-full bg-secondary"></span><span id="header-model-badge">Mô hình: PyTorch MLP (Ngưỡng 0,62)</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-16 bg-surface min-h-screen"><div class="w-full px-margin py-space-lg"><div class="flex flex-col w-full gap-space-xl">
+<!-- Section 1: Selected Model Highlight Card (PyTorch MLP) -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-stretch">
+<!-- Left: Executive Model Identity & Primary AUC -->
+<div class="lg:col-span-5 bg-primary-container text-on-primary rounded-xl p-space-lg shadow-md flex flex-col justify-between relative overflow-hidden">
+<div class="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-secondary/20 blur-2xl pointer-events-none"></div>
+<div class="relative z-10">
+<div class="flex items-center justify-between gap-space-sm mb-space-md">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+            Mô hình đang chọn
+          </span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-primary-container">01 / Đề xuất triển khai</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-primary tracking-tight mb-space-xs">PyTorch MLP</h2>
+<p class="font-body-md text-body-md text-on-primary-container mb-space-lg">
+          Mạng nơ-ron đa tầng tối ưu hóa cho dữ liệu hành vi mua lại 90 ngày, dẫn đầu về PR-AUC xác thực và F1-Score.
+        </p>
+</div>
+<div class="relative z-10 grid grid-cols-2 gap-space-md pt-space-md bg-on-primary/5 rounded-lg p-space-md">
+<div>
+<div class="font-label-md text-label-md text-on-primary-container mb-1">PR-AUC xác thực</div>
+<div class="font-headline-md text-headline-md text-secondary-fixed tabular-nums">0,3144</div>
+</div>
+<div>
+<div class="font-label-md text-label-md text-on-primary-container mb-1">PR-AUC kiểm tra</div>
+<div class="font-headline-md text-headline-md text-on-primary tabular-nums">0,3400</div>
+</div>
+<div>
+<div class="font-label-md text-label-md text-on-primary-container mb-1">Ngưỡng phân loại</div>
+<div class="font-title-md text-title-md text-on-primary tabular-nums" id="models-threshold-card">0,62</div>
+</div>
+<div>
+<div class="font-label-md text-label-md text-on-primary-container mb-1">Epoch huấn luyện cuối</div>
+<div class="font-title-md text-title-md text-on-primary tabular-nums">14</div>
+</div>
+</div>
+</div>
+<!-- Right: Detailed Performance Metrics Grid -->
+<div class="lg:col-span-7 bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-space-md">
+<div>
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant">Hiệu năng trên tập kiểm tra (Quý 4)</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Chỉ số đánh giá chi tiết</h3>
+</div>
+<div class="flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px] text-secondary">analytics</span>
+<span>6 mô hình đối chứng</span>
+</div>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-space-md">
+<div class="bg-surface-container-low rounded-lg p-space-md transition-transform duration-200 hover:-translate-y-0.5">
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-md text-label-md text-on-surface-variant">ROC-AUC kiểm tra</span>
+<span class="material-symbols-outlined text-[16px] text-secondary">trending_up</span>
+</div>
+<div class="font-headline-md text-headline-md text-on-surface tabular-nums">0,7318</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-1">Cao nhất toàn bảng</div>
+</div>
+<div class="bg-secondary-container/40 rounded-lg p-space-md transition-transform duration-200 hover:-translate-y-0.5">
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-md text-label-md text-on-secondary-container">F1-Score</span>
+<span class="material-symbols-outlined text-[16px] text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<div class="font-headline-md text-headline-md text-on-secondary-fixed tabular-nums">0,3733</div>
+<div class="font-body-sm text-body-sm text-on-secondary-container mt-1">Cao nhất toàn bảng</div>
+</div>
+<div class="bg-surface-container-low rounded-lg p-space-md transition-transform duration-200 hover:-translate-y-0.5">
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-md text-label-md text-on-surface-variant">Precision</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">target</span>
+</div>
+<div class="font-headline-md text-headline-md text-on-surface tabular-nums">0,3331</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-1">Độ chính xác dự báo</div>
+</div>
+<div class="bg-surface-container-low rounded-lg p-space-md transition-transform duration-200 hover:-translate-y-0.5">
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-md text-label-md text-on-surface-variant">Recall</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">radar</span>
+</div>
+<div class="font-headline-md text-headline-md text-on-surface tabular-nums">0,4244</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-1">Độ phủ khách mua lại</div>
+</div>
+<div class="bg-surface-container-low rounded-lg p-space-md transition-transform duration-200 hover:-translate-y-0.5 col-span-2 sm:col-span-2">
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-md text-label-md text-on-surface-variant">Lift@10%</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">Top 10% ưu tiên</span>
+</div>
+<div class="flex items-baseline gap-space-sm">
+<span class="font-headline-md text-headline-md text-on-surface tabular-nums">3,1579</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">lần hiệu quả hơn chọn ngẫu nhiên</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 2: Grouped Bar Chart & Vietnamese Metric Legend -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Grouped Bar Chart (7 cols) -->
+<div class="lg:col-span-7 bg-surface-container-lowest rounded-xl p-space-lg shadow-sm">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm mb-space-lg">
+<div>
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant">02 / Biểu đồ đối chứng</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">So sánh PR-AUC xác thực & PR-AUC kiểm tra</h3>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-1.5">
+<span class="w-3 h-3 rounded-sm bg-primary-container inline-block"></span>
+<span class="font-label-md text-label-md text-on-surface-variant">PR-AUC xác thực</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-3 h-3 rounded-sm bg-secondary inline-block"></span>
+<span class="font-label-md text-label-md text-on-surface-variant">PR-AUC kiểm tra</span>
+</div>
+</div>
+</div>
+<!-- Interactive SVG Grouped Bar Chart -->
+<div class="relative w-full">
+<div class="hidden absolute z-20 pointer-events-none bg-inverse-surface text-inverse-on-surface px-3 py-2 rounded-lg shadow-md font-body-sm text-body-sm whitespace-nowrap" id="chart-tooltip"></div>
+<svg aria-label="Biểu đồ cột nhóm so sánh PR-AUC xác thực và PR-AUC kiểm tra của 6 mô hình" class="w-full h-auto overflow-visible" role="img" viewbox="0 0 640 280">
+<!-- Y-axis gridlines (0.20 to 0.36) -->
+<g class="text-surface-container-highest" stroke="currentColor" stroke-dasharray="4 4" stroke-width="1">
+<line x1="48" x2="620" y1="220" y2="220"></line>
+<line x1="48" x2="620" y1="170" y2="170"></line>
+<line x1="48" x2="620" y1="120" y2="120"></line>
+<line x1="48" x2="620" y1="70" y2="70"></line>
+<line x1="48" x2="620" y1="20" y2="20"></line>
+</g>
+<!-- Y-axis labels -->
+<g class="fill-on-surface-variant font-label-sm text-label-sm" text-anchor="end">
+<text x="40" y="224">0,20</text>
+<text x="40" y="174">0,24</text>
+<text x="40" y="124">0,28</text>
+<text x="40" y="74">0,32</text>
+<text x="40" y="24">0,36</text>
+</g>
+<!-- Bars Container (populated/enhanced via inline script for crispness & interactivity) -->
+<g id="pr-auc-bars"></g>
+</svg>
+</div>
+</div>
+<!-- Vietnamese Tooltips / Metric Legend (5 cols) -->
+<div class="lg:col-span-5 bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<div>
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant">03 / Giải thích chỉ số</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Ý nghĩa các thước đo đánh giá</h3>
+</div>
+<div class="space-y-space-sm">
+<div class="bg-surface-container-low rounded-lg p-3">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg text-on-surface">PR-AUC (Precision-Recall AUC)</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">Tiêu chí chọn</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+            Đo diện tích dưới đường cong Precision-Recall. Phù hợp nhất với dữ liệu mất cân bằng khi số khách hàng mua lại ít hơn nhiều so với nhóm không mua lại.
+          </p>
+</div>
+<div class="bg-surface-container-low rounded-lg p-3">
+<div class="font-label-lg text-label-lg text-on-surface">ROC-AUC</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+            Đo khả năng phân tách tổng thể giữa khách hàng có mua lại và không mua lại trên mọi ngưỡng xác suất.
+          </p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm">
+<div class="bg-surface-container-low rounded-lg p-3">
+<div class="font-label-lg text-label-lg text-on-surface">Precision</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+              Tỷ lệ dự đoán đúng trong số các khách hàng được mô hình gắn nhãn sẽ mua lại.
+            </p>
+</div>
+<div class="bg-surface-container-low rounded-lg p-3">
+<div class="font-label-lg text-label-lg text-on-surface">Recall</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+              Tỷ lệ khách hàng thực tế mua lại được mô hình phát hiện thành công.
+            </p>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm">
+<div class="bg-surface-container-low rounded-lg p-3">
+<div class="font-label-lg text-label-lg text-on-surface">F1-Score</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+              Trung bình điều hòa giữa Precision và Recall tại ngưỡng phân loại tối ưu.
+            </p>
+</div>
+<div class="bg-surface-container-low rounded-lg p-3">
+<div class="font-label-lg text-label-lg text-on-surface">Lift@10%</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+              Mức độ tập trung khách mua lại trong nhóm 10% điểm cao nhất so với chọn ngẫu nhiên.
+            </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 3: Full Comparison Table -->
+<section class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<div class="p-space-lg flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div>
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant">04 / Bảng tổng hợp</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">So sánh hiệu năng toàn bộ 6 mô hình</h3>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Di chuột vào biểu tượng <span class="material-symbols-outlined text-[14px] align-middle">info</span> để xem giải thích nhanh</span>
+</div>
+<div class="overflow-x-auto w-full">
+<table class="w-full text-left border-collapse min-w-[820px]">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm uppercase">
+<th class="py-3 px-4">Mô hình</th>
+<th class="py-3 px-4 text-right" title="Diện tích dưới đường cong Precision-Recall trên tập xác thực">
+<span class="inline-flex items-center gap-1 justify-end">PR-AUC xác thực <span class="material-symbols-outlined text-[14px]">info</span></span>
+</th>
+<th class="py-3 px-4 text-right" title="Khả năng phân tách hai lớp trên tập kiểm tra">
+<span class="inline-flex items-center gap-1 justify-end">ROC-AUC kiểm tra <span class="material-symbols-outlined text-[14px]">info</span></span>
+</th>
+<th class="py-3 px-4 text-right" title="Diện tích dưới đường cong Precision-Recall trên tập kiểm tra">
+<span class="inline-flex items-center gap-1 justify-end">PR-AUC kiểm tra <span class="material-symbols-outlined text-[14px]">info</span></span>
+</th>
+<th class="py-3 px-4 text-right" title="Trung bình điều hòa giữa Precision và Recall">
+<span class="inline-flex items-center gap-1 justify-end">F1 <span class="material-symbols-outlined text-[14px]">info</span></span>
+</th>
+<th class="py-3 px-4 text-right" title="Tỷ lệ dự đoán đúng trong nhóm dự báo mua lại">
+<span class="inline-flex items-center gap-1 justify-end">Precision <span class="material-symbols-outlined text-[14px]">info</span></span>
+</th>
+<th class="py-3 px-4 text-right" title="Tỷ lệ phát hiện đúng trên tổng số khách mua lại thực tế">
+<span class="inline-flex items-center gap-1 justify-end">Recall <span class="material-symbols-outlined text-[14px]">info</span></span>
+</th>
+<th class="py-3 px-4 text-right" title="Mức độ vượt trội ở nhóm 10% khách hàng điểm cao nhất">
+<span class="inline-flex items-center gap-1 justify-end">Lift@10% <span class="material-symbols-outlined text-[14px]">info</span></span>
+</th>
+<th class="py-3 px-4 text-right">Ngưỡng</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md text-on-surface">
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 px-4 font-label-lg text-label-lg">LR Baseline RFM</td>
+<td class="py-3.5 px-4 text-right tabular-nums">0,2537</td>
+<td class="py-3.5 px-4 text-right tabular-nums">0,6788</td>
+<td class="py-3.5 px-4 text-right tabular-nums">0,3112</td>
+<td class="py-3.5 px-4 text-right tabular-nums">0,3534</td>
+<td class="py-3.5 px-4 text-right tabular-nums">0,2876</td>
+<td class="py-3.5 px-4 text-right tabular-nums">0,4582</td>
+<td class="py-3.5 px-4 text-right tabular-nums">3,0193</td>
+<td class="py-3.5 px-4 text-right tabular-nums">0,59</td>
+</tr>
+<tr class="bg-surface-container-low/30 hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 px-4 font-label-lg text-label-lg">LR Full Weighted</td>
+<td class="py-3.5 px-4 text-right tabular-nums">0,3130</td>
+<td class="py-3.5 px-4 text-right tabular-nums">0,7303</td>
+<td class="py-3.5 px-4 text-right tabular-nums">0,3380</td>
+<td class="py-3.5 px-4 text-right tabular-nums">0,3710</td>
+<td class="py-3.5 px-4 text-right tabular-nums">0,3270</td>
+<td class="py-3.5 px-4 text-right tabular-nums">0,4286</td>
+<td class="py-3.5 px-4 text-right tabular-nums">3,1158</td>
+<td class="py-3.5 px-4 text-right tabular-nums">0,60</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 px-4 font-label-lg text-label-lg">LR Full Oversampled</td>
+<td class="py-3.5 px-4 text-right tabular-nums">0,3128</td>
+<td class="py-3.5 px-4 text-right tabular-nums">0,7302</td>
+<td class="py-3.5 px-4 text-right tabular-nums">0,3380</td>
+<td class="py-3.5 px-4 text-right tabular-nums">0,3703</td>
+<td class="py-3.5 px-4 text-right tabular-nums">0,3318</td>
+<td class="py-3.5 px-4 text-right tabular-nums">0,4190</td>
+<td class="py-3.5 px-4 text-right tabular-nums">3,1189</td>
+<td class="py-3.5 px-4 text-right tabular-nums">0,61</td>
+</tr>
+<tr class="bg-surface-container-low/30 hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 px-4 font-label-lg text-label-lg">LightGBM</td>
+<td class="py-3.5 px-4 text-right tabular-nums">0,2988</td>
+<td class="py-3.5 px-4 text-right tabular-nums">0,7190</td>
+<td class="py-3.5 px-4 text-right tabular-nums">0,3312</td>
+<td class="py-3.5 px-4 text-right tabular-nums">0,3644</td>
+<td class="py-3.5 px-4 text-right tabular-nums">0,2875</td>
+<td class="py-3.5 px-4 text-right tabular-nums">0,4974</td>
+<td class="py-3.5 px-4 text-right tabular-nums">3,0582</td>
+<td class="py-3.5 px-4 text-right tabular-nums">0,56</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 px-4 font-label-lg text-label-lg">XGBoost</td>
+<td class="py-3.5 px-4 text-right tabular-nums">0,3088</td>
+<td class="py-3.5 px-4 text-right tabular-nums">0,7265</td>
+<td class="py-3.5 px-4 text-right tabular-nums">0,3366</td>
+<td class="py-3.5 px-4 text-right tabular-nums">0,3725</td>
+<td class="py-3.5 px-4 text-right tabular-nums">0,3239</td>
+<td class="py-3.5 px-4 text-right tabular-nums">0,4384</td>
+<td class="py-3.5 px-4 text-right tabular-nums">3,1345</td>
+<td class="py-3.5 px-4 text-right tabular-nums">0,61</td>
+</tr>
+<!-- Highlighted PyTorch MLP Row -->
+<tr class="bg-secondary-container/45 text-on-secondary-fixed font-semibold">
+<td class="py-4 px-4">
+<div class="flex items-center gap-2">
+<span class="font-title-md text-title-md text-on-secondary-fixed">PyTorch MLP</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary text-on-secondary font-label-sm text-label-sm">Đang chọn</span>
+</div>
+</td>
+<td class="py-4 px-4 text-right tabular-nums">0,3144</td>
+<td class="py-4 px-4 text-right tabular-nums">0,7318</td>
+<td class="py-4 px-4 text-right tabular-nums">0,3400</td>
+<td class="py-4 px-4 text-right tabular-nums">0,3733</td>
+<td class="py-4 px-4 text-right tabular-nums">0,3331</td>
+<td class="py-4 px-4 text-right tabular-nums">0,4244</td>
+<td class="py-4 px-4 text-right tabular-nums">3,1579</td>
+<td class="py-4 px-4 text-right tabular-nums">0,62</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Section 4: Methodology Note -->
+<section class="bg-surface-container-low rounded-xl p-space-md flex items-start gap-space-md">
+<span class="material-symbols-outlined text-secondary text-[22px] shrink-0 mt-0.5">info</span>
+<p class="font-body-md text-body-md text-on-surface-variant">
+      Mô hình được chọn theo PR-AUC xác thực trên các lát cắt thời gian. Tập kiểm tra quý 4 được đánh giá sau khi đã cố định lựa chọn.
+    </p>
+</section>
+</div>
+<script>
+  (function () {
+    const models = [
+      { name: "LR Baseline", fullName: "LR Baseline RFM", val: 0.2537, test: 0.3112 },
+      { name: "LR Weighted", fullName: "LR Full Weighted", val: 0.3130, test: 0.3380 },
+      { name: "LR Oversampled", fullName: "LR Full Oversampled", val: 0.3128, test: 0.3380 },
+      { name: "LightGBM", fullName: "LightGBM", val: 0.2988, test: 0.3312 },
+      { name: "XGBoost", fullName: "XGBoost", val: 0.3088, test: 0.3366 },
+      { name: "PyTorch MLP", fullName: "PyTorch MLP (Đang chọn)", val: 0.3144, test: 0.3400, selected: true }
+    ];
+
+    const container = document.getElementById("pr-auc-bars");
+    const tooltip = document.getElementById("chart-tooltip");
+    if (!container) return;
+
+    const minVal = 0.20;
+    const maxVal = 0.36;
+    const chartBottom = 220;
+    const chartTop = 20;
+    const chartHeight = chartBottom - chartTop;
+    const startX = 66;
+    const groupWidth = 92;
+    const barWidth = 26;
+    const barGap = 6;
+
+    const yPos = (v) => chartBottom - ((v - minVal) / (maxVal - minVal)) * chartHeight;
+    const fmt = (v) => v.toFixed(4).replace(".", ",");
+
+    models.forEach((m, i) => {
+      const gx = startX + i * groupWidth;
+      const valY = yPos(m.val);
+      const testY = yPos(m.test);
+      const valH = chartBottom - valY;
+      const testH = chartBottom - testY;
+
+      const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+      g.setAttribute("class", "cursor-pointer transition-opacity duration-150 hover:opacity-90");
+
+      if (m.selected) {
+        const bg = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+        bg.setAttribute("x", gx - 8);
+        bg.setAttribute("y", 14);
+        bg.setAttribute("width", barWidth * 2 + barGap + 16);
+        bg.setAttribute("height", chartBottom - 14);
+        bg.setAttribute("rx", "8");
+        bg.setAttribute("class", "fill-secondary-container/35");
+        g.appendChild(bg);
+      }
+
+      const rectVal = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+      rectVal.setAttribute("x", gx);
+      rectVal.setAttribute("y", valY);
+      rectVal.setAttribute("width", barWidth);
+      rectVal.setAttribute("height", valH);
+      rectVal.setAttribute("rx", "4");
+      rectVal.setAttribute("class", "fill-primary-container");
+
+      const rectTest = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+      rectTest.setAttribute("x", gx + barWidth + barGap);
+      rectTest.setAttribute("y", testY);
+      rectTest.setAttribute("width", barWidth);
+      rectTest.setAttribute("height", testH);
+      rectTest.setAttribute("rx", "4");
+      rectTest.setAttribute("class", "fill-secondary");
+
+      const label = document.createElementNS("http://www.w3.org/2000/svg", "text");
+      label.setAttribute("x", gx + barWidth + barGap / 2);
+      label.setAttribute("y", 244);
+      label.setAttribute("text-anchor", "middle");
+      label.setAttribute("class", m.selected ? "fill-secondary font-label-md text-label-md font-semibold" : "fill-on-surface-variant font-label-sm text-label-sm");
+      label.textContent = m.name;
+
+      g.appendChild(rectVal);
+      g.appendChild(rectTest);
+      g.appendChild(label);
+
+      g.addEventListener("mousemove", (e) => {
+        if (!tooltip) return;
+        const rect = container.closest("div").getBoundingClientRect();
+        tooltip.innerHTML = `<div class="font-semibold mb-0.5">${m.fullName}</div><div>PR-AUC xác thực: <b>${fmt(m.val)}</b></div><div>PR-AUC kiểm tra: <b>${fmt(m.test)}</b></div>`;
+        tooltip.classList.remove("hidden");
+        tooltip.style.left = Math.min(e.clientX - rect.left + 12, rect.width - 190) + "px";
+        tooltip.style.top = (e.clientY - rect.top - 56) + "px";
+      });
+
+      g.addEventListener("mouseleave", () => {
+        if (tooltip) tooltip.classList.add("hidden");
+      });
+
+      container.appendChild(g);
+    });
+  })();
+</script></div></main></div></body></html>
